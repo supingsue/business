@@ -271,6 +271,44 @@ details.dtable th:first-child,details.dtable td:first-child{text-align:left}
 .boardpage li{font-size:14px;line-height:1.75;color:var(--ink-2);margin:.35em 0}
 .boardpage ul,.boardpage ol{margin:.3em 0;padding-left:1.5em}
 
+/* ---- 互動討論工作表 ---- */
+.tooltag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-wash);border-radius:99px;padding:2px 10px;margin:0 6px 4px 0}
+.ws-steps{font-size:13.5px;color:var(--ink-2);border:1px solid var(--hairline);border-radius:8px;padding:10px 14px;margin:12px 0;line-height:1.85;background:var(--paper)}
+.ws-scroll{overflow-x:auto;margin:12px 0}
+table.ws{border-collapse:collapse;width:100%;min-width:680px;font-size:13.5px}
+table.ws th,table.ws td{border:1px solid var(--hairline);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+table.ws th{background:var(--accent-wash);color:var(--accent-deep);font-size:12.5px}
+table.ws td.rowhead{font-weight:700;white-space:nowrap;background:var(--paper);font-family:"Noto Serif TC","Songti TC",serif}
+.wi,.wt{width:100%;border:0;border-bottom:1.5px dashed var(--hairline);background:transparent;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.6;padding:2px}
+.wi:focus,.wt:focus,.wsel:focus{outline:none;border-bottom-color:var(--accent)}
+.wt{resize:vertical;min-height:46px;display:block}
+.wsel{border:1px solid var(--hairline);border-radius:6px;padding:3px 6px;background:var(--card);color:var(--ink);font:inherit;font-size:13.5px}
+.quad{font-size:12.5px;font-weight:700;color:var(--accent-deep);white-space:nowrap}
+.fillline{font-size:15px;line-height:2.3;margin:10px 0}
+.fillline .wi{width:auto;display:inline-block}
+.coach{border-left:3px solid var(--brass);background:color-mix(in srgb,var(--brass) 6%,var(--card));border-radius:0 8px 8px 0;padding:12px 18px;margin:14px 0}
+.coach .ck{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--brass)}
+.coach li{font-size:13.5px;color:var(--ink-2);line-height:1.75;margin:.3em 0}
+.coach ul{margin:.3em 0;padding-left:1.3em}
+.timerbar{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.timerbar .tdisp{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;min-width:70px;font-family:"Noto Serif TC",serif}
+.timerbar.done .tdisp{color:var(--bad)}
+.tbtn{font:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--hairline);background:var(--card);color:var(--ink-2);border-radius:99px;padding:3px 12px;cursor:pointer}
+.tbtn:hover{border-color:var(--accent);color:var(--accent-deep)}
+.wcbrow{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin:10px 0;align-items:center}
+.wcbrow label{display:flex;gap:6px;align-items:center;color:var(--ink-2);cursor:pointer}
+.wcbrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:99px;padding:8px 22px;font-size:13.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+@media print{
+  header.top{display:none!important}
+  body.print-solo .ws-card:not(.ws-printing){display:none!important}
+  body.print-solo #ws-head,body.print-solo #ws-foot{display:none!important}
+  .ws-actions,.timerbar{display:none!important}
+  .card{box-shadow:none;border-color:#999;break-inside:avoid}
+  .wi,.wt{border-bottom-color:#999}
+}
+
 .hidden{display:none!important}
 section.screen{animation:fadein .35s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -347,6 +385,7 @@ section.screen{animation:fadein .35s ease}
     模組一《<a href="index.html" style="color:var(--accent-deep)">數據駕馭室</a>》為報表基本功前篇。</p>
     <div class="btnrow">
       <button class="btn" onclick="go('u1')">進入單元一：以終為始</button>
+      <button class="btn ghost" onclick="goWs('ws-head')">講師版：互動討論工作表</button>
     </div>
   </div>
 </section>
@@ -416,14 +455,11 @@ section.screen{animation:fadein .35s ease}
       探索性專案尤其要用「可推進行動的里程碑指標」而非最終財務績效驗收。</p>
     </div>
     <div class="discuss">
-      <p class="dk">課堂討論卡・單元一</p>
+      <p class="dk">課堂討論・單元一</p>
       <h4>用「價值 × 可行性」選出你單位的下一個 AI 機會</h4>
-      <dl>
-        <dt>討論題目</dt><dd>除了四大專案，你的單位還有哪個流程「痛點明確、資料存在」，值得成為第五案？</dd>
-        <dt>進行方式</dt><dd>3 人一組、10 分鐘：各提 1 個機會，用價值（效益／見效速度）×可行性（資料整備／主管投入）互相打分。</dd>
-        <dt>產出</dt><dd>每組選出 1 個「最值得做」的機會＋一句話理由，全班分享。</dd>
-        <dt>提示</dt><dd>想不出來？從你每週最花時間的報表、審核或彙整作業開始找。</dd>
-      </dl>
+      <p style="font-size:14px;color:var(--ink-2);margin:.3em 0">3 人一組、10 分鐘。開啟互動工作表：每人提一個「痛點明確、資料存在」的機會，
+      小組互相打分、決選一案。表格自動計算象限建議，填完可一鍵複製到 Slido 或列印。</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" onclick="goWs('ws1')">開啟討論工作表一 →</button></div>
     </div>
     <div class="btnrow"><button class="btn" onclick="go('u2')">進入單元二：雙融共創</button></div>
   </div>
@@ -503,14 +539,11 @@ section.screen{animation:fadein .35s ease}
       另記三個指標反射：<b>累計值不會跌</b>（虛榮指標）、<b>活動不等於成果</b>、<b>絕對值要換成比率</b>。</p>
     </div>
     <div class="discuss">
-      <p class="dk">課堂討論卡・單元二</p>
+      <p class="dk">課堂討論・單元二</p>
       <h4>替專案寫出讓母公司與董事會安心的「階段驗收表」</h4>
-      <dl>
-        <dt>討論題目</dt><dd>選四大專案之一（或你單位的候選案），定義它的第一個 90 天：要交付什麼、何時驗收、誰當責？</dd>
-        <dt>進行方式</dt><dd>3 人一組、10 分鐘：寫下「階段產出 × 驗收時點 × DRI」各一項。</dd>
-        <dt>產出</dt><dd>一行驗收承諾：「Q＿前，由＿＿交付＿＿，用＿＿指標驗收」。</dd>
-        <dt>提示</dt><dd>參考話務專案：115/Q4 前，作業管理處交付話務模型第一階段上架。當責者（DRI）要寫到「一個人名」，不能寫「大家」。</dd>
-      </dl>
+      <p style="font-size:14px;color:var(--ink-2);margin:.3em 0">3 人一組、10 分鐘。開啟互動工作表：每人定義一個專案的第一個 90 天
+      （階段產出 × 驗收時點 × DRI × 驗收指標），決選一行驗收承諾，並用「好指標四問」檢核。</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" onclick="goWs('ws2')">開啟討論工作表二 →</button></div>
     </div>
     <div class="btnrow"><button class="btn" onclick="go('u3')">進入單元三：以人為本</button></div>
   </div>
@@ -576,14 +609,11 @@ section.screen{animation:fadein .35s ease}
       領導不是自己跑最快，而是帶團隊一起前進；核心能力來自內部，不可外包（星展銀行內部技術人力從 15% 提升到 90%）。</p>
     </div>
     <div class="discuss">
-      <p class="dk">課堂討論卡・單元三</p>
+      <p class="dk">課堂討論・單元三</p>
       <h4>盤點你單位的 AI 種子人選</h4>
-      <dl>
-        <dt>討論題目</dt><dd>用 4D 想一想：你單位誰適合成為 AI 種子？他目前缺什麼能力？</dd>
-        <dt>進行方式</dt><dd>兩兩一組、8 分鐘：各提 1 位人選（Define 能力樣貌）＋ 1 個能力落差（Develop 重點）。</dd>
-        <dt>產出</dt><dd>一句話人選輪廓：「＿＿適合，因為＿＿，需要補＿＿」。</dd>
-        <dt>提示</dt><dd>種子不一定最資深——找「流程熟、願意動手試」的人。</dd>
-      </dl>
+      <p style="font-size:14px;color:var(--ink-2);margin:.3em 0">3 人一組、8 分鐘。開啟互動工作表：用 4D 各提一位人選
+      （能力樣貌 → 目前落差 → 721 培育配方），收斂成一句話人選輪廓。</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" onclick="goWs('ws3')">開啟討論工作表三 →</button></div>
     </div>
     <div class="btnrow"><button class="btn" onclick="go('u4')">進入單元四：永續發展</button></div>
   </div>
@@ -660,16 +690,234 @@ section.screen{animation:fadein .35s ease}
       一家全球信用卡公司靠資料產品標準化，一年省下 3 億美元。</p>
     </div>
     <div class="discuss">
-      <p class="dk">課堂討論卡・單元四</p>
+      <p class="dk">課堂討論・單元四</p>
       <h4>畫出你單位的 H1／H2／H3 成長地圖</h4>
-      <dl>
-        <dt>討論題目</dt><dd>哪個現有服務可以 AI 提效（H1）？哪個能力可以跨產業輸出（H2）？哪個值得下注商品化（H3）？</dd>
-        <dt>進行方式</dt><dd>3 人一組、10 分鐘，每人認領一個地平線，各寫一項，互相挑戰「這真的是那個地平線嗎」。</dd>
-        <dt>產出</dt><dd>每組一張三行卡：H1 提效＿＿／H2 育成＿＿／H3 下注＿＿。</dd>
-        <dt>提示</dt><dd>參考本關路徑：話務預測提效（H1）→ 跨產業客服委外（H2）→ 客服系統商品化（H3）。</dd>
-      </dl>
+      <p style="font-size:14px;color:var(--ink-2);margin:.3em 0">3 人一組、10 分鐘。開啟互動工作表：每人認領一個地平線，
+      填「做什麼／依據／第一步／里程碑」，互相挑戰「這真的是那個地平線嗎」，通過才打勾。</p>
+      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" onclick="goWs('ws4')">開啟討論工作表四 →</button></div>
     </div>
     <div class="btnrow"><button class="btn" onclick="finish()">完成訓練，領取結業報告</button></div>
+  </div>
+</section>
+
+<!-- ================= 互動討論工作表 ================= -->
+<section class="screen hidden" id="screen-ws">
+  <div class="card" id="ws-head">
+    <p class="eyebrow">互動討論工作表・講師與學員共用</p>
+    <h2>四張工作表，把討論變成產出</h2>
+    <p class="lede">3 人一組，小組共用一台裝置填寫（或由記錄員代填）。
+    填寫內容<b>自動儲存</b>在這台裝置的瀏覽器；完成後可「<b>複製成文字</b>」貼到 Slido／群組回報，
+    或「<b>列印此表</b>」張貼牆面。每張表都附<b>計時器</b>與<b>講師引導問題</b>——時間到就收斂、決選、分享。</p>
+    <div class="btnrow"><button class="btn" onclick="wsBack()">← 返回課程</button></div>
+  </div>
+
+  <!-- ── 工作表一 ── -->
+  <div class="card ws-card" id="ws1">
+    <p class="eyebrow">工作表一・單元一 以終為始</p>
+    <h2>價值 × 可行性選案表</h2>
+    <p style="margin:6px 0"><span class="tooltag">價值×可行性矩陣</span><span class="tooltag">願景驅動差距分析</span></p>
+    <div class="ws-steps"><b>進行方式</b>：① 每人 2 分鐘，寫下一個「痛點明確、資料存在」的 AI 機會（想不出來？從每週最花時間的報表、審核或彙整作業找）
+    ② 輪流發表 1 分鐘，小組共同打分（價值＝效益／見效速度；可行性＝資料整備／主管投入）
+    ③ 看象限建議，決選一案 ④ 派 1 人分享 1 分鐘。</div>
+    <div class="timerbar" data-min="10"><span class="tdisp">10:00</span><button class="tbtn t-start">▶ 開始計時</button><button class="tbtn t-pause">⏸ 暫停</button><button class="tbtn t-reset">↺ 重設</button><span class="small">建議 10 分鐘</span></div>
+    <div class="ws-scroll"><table class="ws">
+      <tr><th style="width:52px">成員</th><th>候選機會（痛點＋資料在哪）</th><th style="width:64px">價值 1–5</th><th style="width:64px">可行性 1–5</th><th style="width:88px">建議象限</th><th>一句話理由</th></tr>
+      <tr><td class="rowhead">A</td>
+        <td><textarea class="wt" rows="2" data-k="1a-idea" data-l="成員A・候選機會"></textarea></td>
+        <td><select class="wsel" data-k="1a-v" data-l="成員A・價值分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><select class="wsel" data-k="1a-f" data-l="成員A・可行性分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><span class="quad" id="quad-a">—</span></td>
+        <td><input class="wi" data-k="1a-why" data-l="成員A・理由"></td></tr>
+      <tr><td class="rowhead">B</td>
+        <td><textarea class="wt" rows="2" data-k="1b-idea" data-l="成員B・候選機會"></textarea></td>
+        <td><select class="wsel" data-k="1b-v" data-l="成員B・價值分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><select class="wsel" data-k="1b-f" data-l="成員B・可行性分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><span class="quad" id="quad-b">—</span></td>
+        <td><input class="wi" data-k="1b-why" data-l="成員B・理由"></td></tr>
+      <tr><td class="rowhead">C</td>
+        <td><textarea class="wt" rows="2" data-k="1c-idea" data-l="成員C・候選機會"></textarea></td>
+        <td><select class="wsel" data-k="1c-v" data-l="成員C・價值分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><select class="wsel" data-k="1c-f" data-l="成員C・可行性分"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td>
+        <td><span class="quad" id="quad-c">—</span></td>
+        <td><input class="wi" data-k="1c-why" data-l="成員C・理由"></td></tr>
+    </table></div>
+    <p class="fillline"><b>小組決選</b>｜本組最值得做：<input class="wi" data-k="1-pick" data-l="本組決選機會" style="min-width:200px">，
+    因為 <input class="wi" data-k="1-reason" data-l="決選理由" style="min-width:260px">。</p>
+    <div class="coach">
+      <p class="ck">講師引導</p>
+      <ul>
+        <li>打分分歧最大的機會，分歧在「價值」還是「可行性」？請雙方各用 30 秒說服對方。</li>
+        <li>有沒有機會落在「育成」？那就先補短板——是資料、能力，還是主管投入的時間？</li>
+        <li>落在「擱置」的機會不是不好，是「現在不做」——請提案人說一句話接受它。</li>
+      </ul>
+    </div>
+    <div class="btnrow ws-actions">
+      <button class="btn ghost" onclick="wsCopy('ws1')">複製成文字</button>
+      <button class="btn ghost" onclick="wsPrint('ws1')">列印此表</button>
+      <button class="tbtn" onclick="wsClear('ws1',this)">清空</button>
+    </div>
+  </div>
+
+  <!-- ── 工作表二 ── -->
+  <div class="card ws-card" id="ws2">
+    <p class="eyebrow">工作表二・單元二 雙融共創</p>
+    <h2>階段驗收承諾表</h2>
+    <p style="margin:6px 0"><span class="tooltag">SPTSi（T→Si）</span><span class="tooltag">目標管理三環節</span><span class="tooltag">好指標四問</span></p>
+    <div class="ws-steps"><b>進行方式</b>：① 每人選一個專案（四大專案或工作表一的決選案），定義它的第一個 90 天
+    ② 小組互審：DRI 是不是「一個人名」？指標是不是「成果」？
+    ③ 決選一行驗收承諾，用「好指標四問」檢核 ④ 派 1 人分享 1 分鐘。
+    <br>參考範例：115/Q4 前，作業管理處（王處長）交付話務模型第一階段上架，用尖峰 MAPE ≤10% 驗收。</div>
+    <div class="timerbar" data-min="10"><span class="tdisp">10:00</span><button class="tbtn t-start">▶ 開始計時</button><button class="tbtn t-pause">⏸ 暫停</button><button class="tbtn t-reset">↺ 重設</button><span class="small">建議 10 分鐘</span></div>
+    <div class="ws-scroll"><table class="ws">
+      <tr><th style="width:52px">成員</th><th>專案或機會</th><th>90 天階段產出</th><th style="width:90px">驗收時點</th><th style="width:110px">DRI（一個人名）</th><th>驗收指標</th></tr>
+      <tr><td class="rowhead">A</td>
+        <td><input class="wi" data-k="2a-proj" data-l="成員A・專案"></td>
+        <td><textarea class="wt" rows="2" data-k="2a-out" data-l="成員A・階段產出"></textarea></td>
+        <td><input class="wi" data-k="2a-when" data-l="成員A・驗收時點" placeholder="Q_/月"></td>
+        <td><input class="wi" data-k="2a-dri" data-l="成員A・DRI"></td>
+        <td><input class="wi" data-k="2a-kpi" data-l="成員A・驗收指標"></td></tr>
+      <tr><td class="rowhead">B</td>
+        <td><input class="wi" data-k="2b-proj" data-l="成員B・專案"></td>
+        <td><textarea class="wt" rows="2" data-k="2b-out" data-l="成員B・階段產出"></textarea></td>
+        <td><input class="wi" data-k="2b-when" data-l="成員B・驗收時點" placeholder="Q_/月"></td>
+        <td><input class="wi" data-k="2b-dri" data-l="成員B・DRI"></td>
+        <td><input class="wi" data-k="2b-kpi" data-l="成員B・驗收指標"></td></tr>
+      <tr><td class="rowhead">C</td>
+        <td><input class="wi" data-k="2c-proj" data-l="成員C・專案"></td>
+        <td><textarea class="wt" rows="2" data-k="2c-out" data-l="成員C・階段產出"></textarea></td>
+        <td><input class="wi" data-k="2c-when" data-l="成員C・驗收時點" placeholder="Q_/月"></td>
+        <td><input class="wi" data-k="2c-dri" data-l="成員C・DRI"></td>
+        <td><input class="wi" data-k="2c-kpi" data-l="成員C・驗收指標"></td></tr>
+    </table></div>
+    <p class="fillline"><b>小組決選・一行驗收承諾</b>｜
+    <input class="wi" data-k="2-q" data-l="承諾・時點" style="width:90px" placeholder="Q＿">前，由
+    <input class="wi" data-k="2-who" data-l="承諾・DRI" style="width:140px" placeholder="誰（人名）">交付
+    <input class="wi" data-k="2-what" data-l="承諾・交付物" style="width:220px" placeholder="什麼">，用
+    <input class="wi" data-k="2-kpi2" data-l="承諾・驗收指標" style="width:200px" placeholder="什麼指標">驗收。</p>
+    <div class="wcbrow"><b>好指標四問檢核（對決選的驗收指標）：</b>
+      <label><input type="checkbox" data-k="2-c1" data-l="檢核・可行動">可行動</label>
+      <label><input type="checkbox" data-k="2-c2" data-l="檢核・領先">領先</label>
+      <label><input type="checkbox" data-k="2-c3" data-l="檢核・口徑統一">口徑統一</label>
+      <label><input type="checkbox" data-k="2-c4" data-l="檢核・財務掛勾">財務掛勾</label>
+    </div>
+    <p class="small">勾不到三項？回去換一個指標，再送出承諾。</p>
+    <div class="coach">
+      <p class="ck">講師引導</p>
+      <ul>
+        <li>DRI 寫的是「一個人名」還是部門？部門不會負責，人才會。</li>
+        <li>驗收指標是成果還是投入？「完成教育訓練」不是驗收，「準確率 90%」才是。</li>
+        <li>90 天的產出，母公司與董事會「看得見」嗎？看不見的產出，等於沒發生。</li>
+      </ul>
+    </div>
+    <div class="btnrow ws-actions">
+      <button class="btn ghost" onclick="wsCopy('ws2')">複製成文字</button>
+      <button class="btn ghost" onclick="wsPrint('ws2')">列印此表</button>
+      <button class="tbtn" onclick="wsClear('ws2',this)">清空</button>
+    </div>
+  </div>
+
+  <!-- ── 工作表三 ── -->
+  <div class="card ws-card" id="ws3">
+    <p class="eyebrow">工作表三・單元三 以人為本</p>
+    <h2>AI 種子人才盤點表（4D × 721）</h2>
+    <p style="margin:6px 0"><span class="tooltag">4D 人才法則</span><span class="tooltag">721 人才養成</span></p>
+    <div class="ws-steps"><b>進行方式</b>：① 每人提 1 位種子人選（寫職務與特質即可，不必寫名字）——
+    判準是「流程熟、願意動手試」，不是最資深
+    ② 替人選寫出 Define（需要的能力樣貌）與目前落差
+    ③ 用 721 排培育配方：70% 掛哪個真實專案、20% 誰當導師、10% 補什麼課
+    ④ 決選一句話人選輪廓，派 1 人分享。</div>
+    <div class="timerbar" data-min="8"><span class="tdisp">08:00</span><button class="tbtn t-start">▶ 開始計時</button><button class="tbtn t-pause">⏸ 暫停</button><button class="tbtn t-reset">↺ 重設</button><span class="small">建議 8 分鐘</span></div>
+    <div class="ws-scroll"><table class="ws" style="min-width:860px">
+      <tr><th style="width:52px">成員</th><th>人選輪廓（職務／特質）</th><th>Define：需要的能力樣貌</th><th>目前落差（要具體）</th><th>70%：掛哪個專案</th><th>20%：誰當導師</th><th>10%：補什麼課</th></tr>
+      <tr><td class="rowhead">A</td>
+        <td><input class="wi" data-k="3a-who" data-l="成員A・人選輪廓"></td>
+        <td><textarea class="wt" rows="2" data-k="3a-def" data-l="成員A・能力樣貌"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="3a-gap" data-l="成員A・落差"></textarea></td>
+        <td><input class="wi" data-k="3a-p70" data-l="成員A・70%專案"></td>
+        <td><input class="wi" data-k="3a-p20" data-l="成員A・20%導師"></td>
+        <td><input class="wi" data-k="3a-p10" data-l="成員A・10%課程"></td></tr>
+      <tr><td class="rowhead">B</td>
+        <td><input class="wi" data-k="3b-who" data-l="成員B・人選輪廓"></td>
+        <td><textarea class="wt" rows="2" data-k="3b-def" data-l="成員B・能力樣貌"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="3b-gap" data-l="成員B・落差"></textarea></td>
+        <td><input class="wi" data-k="3b-p70" data-l="成員B・70%專案"></td>
+        <td><input class="wi" data-k="3b-p20" data-l="成員B・20%導師"></td>
+        <td><input class="wi" data-k="3b-p10" data-l="成員B・10%課程"></td></tr>
+      <tr><td class="rowhead">C</td>
+        <td><input class="wi" data-k="3c-who" data-l="成員C・人選輪廓"></td>
+        <td><textarea class="wt" rows="2" data-k="3c-def" data-l="成員C・能力樣貌"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="3c-gap" data-l="成員C・落差"></textarea></td>
+        <td><input class="wi" data-k="3c-p70" data-l="成員C・70%專案"></td>
+        <td><input class="wi" data-k="3c-p20" data-l="成員C・20%導師"></td>
+        <td><input class="wi" data-k="3c-p10" data-l="成員C・10%課程"></td></tr>
+    </table></div>
+    <p class="fillline"><b>小組決選・一句話人選輪廓</b>｜
+    <input class="wi" data-k="3-who" data-l="決選・人選" style="width:160px" placeholder="＿＿">適合，因為
+    <input class="wi" data-k="3-because" data-l="決選・原因" style="width:240px" placeholder="＿＿">，需要補
+    <input class="wi" data-k="3-need" data-l="決選・待補能力" style="width:200px" placeholder="＿＿">。</p>
+    <div class="coach">
+      <p class="ck">講師引導</p>
+      <ul>
+        <li>人選是「最資深」還是「流程熟、願意動手試」？資深主管的角色是給資源、擋子彈，不是當種子。</li>
+        <li>70% 的專案歷練掛在哪個「真實專案」上？沒有專案的培育是進修，不是養成。</li>
+        <li>落差寫得夠具體嗎？「不會 AI」不算；「不會把報表需求寫成提示詞」才算。</li>
+      </ul>
+    </div>
+    <div class="btnrow ws-actions">
+      <button class="btn ghost" onclick="wsCopy('ws3')">複製成文字</button>
+      <button class="btn ghost" onclick="wsPrint('ws3')">列印此表</button>
+      <button class="tbtn" onclick="wsClear('ws3',this)">清空</button>
+    </div>
+  </div>
+
+  <!-- ── 工作表四 ── -->
+  <div class="card ws-card" id="ws4">
+    <p class="eyebrow">工作表四・單元四 永續發展</p>
+    <h2>H1／H2／H3 成長地圖表</h2>
+    <p style="margin:6px 0"><span class="tooltag">三重地平線</span><span class="tooltag">成果複製三動作</span></p>
+    <div class="ws-steps"><b>進行方式</b>：① 每人認領一個地平線，填「做什麼／依據／第一步／里程碑」
+    ② 小組互相挑戰：「這真的是那個地平線嗎？」（判準是<b>事業歸屬</b>，不是技術新舊）——通過才打勾
+    ③ 檢查 H3 的第一步夠不夠小 ④ 每組 1 分鐘分享三行卡。
+    <br>參考路徑：話務預測提效（H1）→ 跨產業客服委外（H2）→ 客服系統商品化（H3）。</div>
+    <div class="timerbar" data-min="10"><span class="tdisp">10:00</span><button class="tbtn t-start">▶ 開始計時</button><button class="tbtn t-pause">⏸ 暫停</button><button class="tbtn t-reset">↺ 重設</button><span class="small">建議 10 分鐘</span></div>
+    <div class="ws-scroll"><table class="ws">
+      <tr><th style="width:96px">地平線</th><th>做什麼（一句話）</th><th>依據（數據或能力）</th><th>第一步（90 天）</th><th>里程碑指標</th><th style="width:80px">挑戰通過</th></tr>
+      <tr><td class="rowhead">H1 提效<br><span class="small" style="font-weight:400">守住核心</span></td>
+        <td><textarea class="wt" rows="2" data-k="4h1-what" data-l="H1・做什麼"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="4h1-base" data-l="H1・依據"></textarea></td>
+        <td><input class="wi" data-k="4h1-step" data-l="H1・第一步"></td>
+        <td><input class="wi" data-k="4h1-kpi" data-l="H1・里程碑"></td>
+        <td style="text-align:center"><input type="checkbox" data-k="4h1-ok" data-l="H1・挑戰通過" style="width:18px;height:18px;accent-color:var(--accent)"></td></tr>
+      <tr><td class="rowhead">H2 育成<br><span class="small" style="font-weight:400">試點→規模</span></td>
+        <td><textarea class="wt" rows="2" data-k="4h2-what" data-l="H2・做什麼"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="4h2-base" data-l="H2・依據"></textarea></td>
+        <td><input class="wi" data-k="4h2-step" data-l="H2・第一步"></td>
+        <td><input class="wi" data-k="4h2-kpi" data-l="H2・里程碑"></td>
+        <td style="text-align:center"><input type="checkbox" data-k="4h2-ok" data-l="H2・挑戰通過" style="width:18px;height:18px;accent-color:var(--accent)"></td></tr>
+      <tr><td class="rowhead">H3 下注<br><span class="small" style="font-weight:400">小注多下</span></td>
+        <td><textarea class="wt" rows="2" data-k="4h3-what" data-l="H3・做什麼"></textarea></td>
+        <td><textarea class="wt" rows="2" data-k="4h3-base" data-l="H3・依據"></textarea></td>
+        <td><input class="wi" data-k="4h3-step" data-l="H3・第一步"></td>
+        <td><input class="wi" data-k="4h3-kpi" data-l="H3・里程碑"></td>
+        <td style="text-align:center"><input type="checkbox" data-k="4h3-ok" data-l="H3・挑戰通過" style="width:18px;height:18px;accent-color:var(--accent)"></td></tr>
+    </table></div>
+    <div class="coach">
+      <p class="ck">講師引導</p>
+      <ul>
+        <li>互相挑戰時的判準：服務的是「既有業務」還是「新事業」？用了 AI 不代表是 H3。</li>
+        <li>H3 的第一步夠小嗎？（參考：宏華用 50 萬內的可行性研究下注，不是先成立事業部。）</li>
+        <li>H1 省下來的錢，有沒有指定流向 H2／H3？沒有指定，就會被日常吃掉。</li>
+      </ul>
+    </div>
+    <div class="btnrow ws-actions">
+      <button class="btn ghost" onclick="wsCopy('ws4')">複製成文字</button>
+      <button class="btn ghost" onclick="wsPrint('ws4')">列印此表</button>
+      <button class="tbtn" onclick="wsClear('ws4',this)">清空</button>
+    </div>
+  </div>
+
+  <div class="card" id="ws-foot">
+    <div class="btnrow"><button class="btn" onclick="wsBack()">← 返回課程</button></div>
   </div>
 </section>
 
@@ -744,16 +992,25 @@ section.screen{animation:fadein .35s ease}
   </div>
 
   <div class="card">
-    <h2>講師版：四張課堂討論卡總覽</h2>
-    <p class="lede">每單元對應一張，3 人一組、每張 10–15 分鐘。建議節奏：學員先獨立玩一輪（前測）→ 講師以模範一頁報告複盤 → 分組討論 → 重玩挑戰「轉型合夥人」。</p>
-    <div class="discuss"><p class="dk">單元一・以終為始</p><h4>用「價值×可行性」選出單位的下一個 AI 機會＋一句話理由。</h4></div>
-    <div class="discuss"><p class="dk">單元二・雙融共創</p><h4>寫一行驗收承諾：「Q＿前，由＿＿交付＿＿，用＿＿指標驗收」。</h4></div>
-    <div class="discuss"><p class="dk">單元三・以人為本</p><h4>盤點 AI 種子人選：「＿＿適合，因為＿＿，需要補＿＿」。</h4></div>
-    <div class="discuss"><p class="dk">單元四・永續發展</p><h4>畫出單位的 H1／H2／H3 三行卡：H1 提效＿＿／H2 育成＿＿／H3 下注＿＿。</h4></div>
+    <h2>講師版：互動討論工作表</h2>
+    <p class="lede">四張可填寫的工作表對應四個單元，3 人一組、每張 8–10 分鐘，附計時器與講師引導問題。
+    小組直接在表格內填寫（自動儲存於瀏覽器），完成後一鍵複製成文字回報，或列印張貼。
+    建議節奏：學員先獨立玩一輪（前測）→ 講師以模範一頁報告複盤 → 分組填工作表 → 重玩挑戰「轉型合夥人」。</p>
+    <div class="btnrow">
+      <button class="btn" onclick="goWs('ws1')">一・價值×可行性選案</button>
+      <button class="btn ghost" onclick="goWs('ws2')">二・階段驗收承諾</button>
+      <button class="btn ghost" onclick="goWs('ws3')">三・AI 種子盤點</button>
+      <button class="btn ghost" onclick="goWs('ws4')">四・H1H2H3 成長地圖</button>
+    </div>
+    <hr class="divider">
+    <h3>本組討論成果彙整</h3>
+    <p class="small">自動帶入工作表已填寫的欄位——這就是各組可以直接上台分享的內容。</p>
+    <div id="f-ws-body"></div>
   </div>
 </section>
 
 </main>
+<div id="toast" role="status"></div>
 
 <script>
 "use strict";
@@ -1242,9 +1499,129 @@ function u4q2Done(ok){
   reveal("u4-after");
 }
 
+/* ================= 互動討論工作表 ================= */
+let wsReturn="intro";
+function goWs(anchor){
+  if(state.cur!=="ws")wsReturn=state.cur;
+  go("ws");
+  if(anchor)setTimeout(()=>{const el=document.getElementById(anchor);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},80);
+}
+function wsBack(){go(wsReturn||"intro")}
+let wsStore={},wsSave=()=>{};
+function wsInit(){
+  try{wsStore=JSON.parse(localStorage.getItem("trws-v1")||"{}")}catch(e){wsStore={}}
+  wsSave=()=>{try{localStorage.setItem("trws-v1",JSON.stringify(wsStore))}catch(e){}};
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    const k=el.dataset.k;
+    if(el.type==="checkbox"){
+      if(wsStore[k])el.checked=true;
+      el.addEventListener("change",()=>{wsStore[k]=el.checked;wsSave()});
+    }else{
+      if(wsStore[k]!=null)el.value=wsStore[k];
+      el.addEventListener("input",()=>{wsStore[k]=el.value;wsSave()});
+    }
+  });
+  // 價值×可行性 → 象限自動建議
+  ["a","b","c"].forEach(r=>{
+    const v=document.querySelector(`[data-k="1${r}-v"]`),f=document.querySelector(`[data-k="1${r}-f"]`),
+          q=document.getElementById("quad-"+r);
+    const upd=()=>{
+      const vv=+v.value,ff=+f.value;
+      q.textContent=(!vv||!ff)?"—":(vv>=4&&ff>=4?"優先做":vv>=4?"育成":ff>=4?"順手做":"擱置");
+    };
+    v.addEventListener("change",upd);f.addEventListener("change",upd);upd();
+  });
+  // 計時器
+  document.querySelectorAll(".timerbar").forEach(tb=>{
+    const totalSec=(+tb.dataset.min)*60;let left=totalSec,iv=null;
+    const disp=tb.querySelector(".tdisp");
+    const draw=()=>{disp.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};
+    draw();
+    tb.querySelector(".t-start").addEventListener("click",()=>{
+      if(iv||left<=0)return;
+      iv=setInterval(()=>{left--;draw();
+        if(left<=0){clearInterval(iv);iv=null;tb.classList.add("done");disp.textContent="時間到"}},1000);
+    });
+    tb.querySelector(".t-pause").addEventListener("click",()=>{if(iv){clearInterval(iv);iv=null}});
+    tb.querySelector(".t-reset").addEventListener("click",()=>{
+      if(iv){clearInterval(iv);iv=null}
+      left=totalSec;tb.classList.remove("done");draw();
+    });
+  });
+}
+function wsLines(cardId){
+  const lines=[];
+  document.getElementById(cardId).querySelectorAll("[data-k]").forEach(el=>{
+    const l=el.dataset.l||el.dataset.k;
+    if(el.type==="checkbox"){if(el.checked)lines.push(l+"：✓");return}
+    if(el.value&&el.value.trim())lines.push(l+"："+el.value.trim());
+  });
+  return lines;
+}
+function wsCopy(cardId){
+  const title=document.querySelector("#"+cardId+" h2").textContent;
+  const lines=wsLines(cardId);
+  if(!lines.length){toast("這張表還沒填寫內容");return}
+  const txt="【"+title+"】\n"+lines.join("\n");
+  const done=()=>toast("已複製，可貼到 Slido 或群組");
+  const fallback=()=>{
+    const ta=document.createElement("textarea");ta.value=txt;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("複製失敗，請改用列印")}
+    ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  else fallback();
+}
+function wsPrint(cardId){
+  const card=document.getElementById(cardId);
+  document.body.classList.add("print-solo");card.classList.add("ws-printing");
+  const clean=()=>{document.body.classList.remove("print-solo");card.classList.remove("ws-printing");
+    window.removeEventListener("afterprint",clean)};
+  window.addEventListener("afterprint",clean);
+  window.print();
+  setTimeout(clean,3000);
+}
+function wsClear(cardId,btn){
+  if(btn.dataset.arm!=="1"){
+    btn.dataset.arm="1";btn.textContent="再按一次確認清空";
+    setTimeout(()=>{btn.dataset.arm="";btn.textContent="清空"},2500);
+    return;
+  }
+  btn.dataset.arm="";btn.textContent="清空";
+  document.getElementById(cardId).querySelectorAll("[data-k]").forEach(el=>{
+    if(el.type==="checkbox")el.checked=false;
+    else if(el.tagName==="SELECT")el.selectedIndex=0;
+    else el.value="";
+    delete wsStore[el.dataset.k];
+  });
+  wsSave();
+  document.querySelectorAll('select[data-k$="-v"]').forEach(s=>s.dispatchEvent(new Event("change")));
+  toast("已清空");
+}
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800);
+}
+function renderWsSummary(){
+  const box=document.getElementById("f-ws-body");if(!box)return;
+  const secs=[["ws1","工作表一・價值×可行性選案"],["ws2","工作表二・階段驗收承諾"],
+              ["ws3","工作表三・AI 種子盤點"],["ws4","工作表四・H1/H2/H3 成長地圖"]];
+  let html="";
+  secs.forEach(([id,name])=>{
+    const lines=wsLines(id).map(esc);
+    if(lines.length)html+=`<div class="discuss" style="border-style:solid"><p class="dk">${name}</p>
+      <p class="small" style="white-space:pre-wrap;line-height:1.95;color:var(--ink-2)">${lines.join("\n")}</p></div>`;
+  });
+  box.innerHTML=html||`<p class="small">尚未填寫任何工作表——點上方按鈕開啟，帶小組討論時邊談邊填。</p>`;
+}
+
 /* ================= 結業 ================= */
 function finish(){
   go("final");
+  renderWsSummary();
   const t=total();
   document.getElementById("f-score").textContent=t;
   let rank,comment;
@@ -1286,5 +1663,6 @@ mcq("u3q3-opts",U3Q3,ok=>{
 chartA();chartB();
 u4q1Render();
 mcq("u4q2-opts",U4Q2,u4q2Done);
+wsInit();
 renderTop();
 </script>
