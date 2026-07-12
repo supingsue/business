@@ -1,0 +1,1099 @@
+<title>轉型駕馭室：商業創新與轉型實戰</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* ============================================================
+   轉型駕馭室 — Transformation Room（模組二）
+   識別沿用《數據駕馭室》：明體標題 × 黑體內文，墨藍紙面與簡報藍
+   ============================================================ */
+:root{
+  --paper:#f3f5f8; --card:#ffffff; --chart-surface:#fcfcfb;
+  --ink:#16202e; --ink-2:#4c586a; --ink-3:#8a93a2; --hairline:#dfe3ea;
+  --accent:#2a78d6; --accent-deep:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+  --brass:#a07c2e; --good:#0ca30c; --good-text:#006300; --bad:#d03b3b;
+  --grid:#e1e0d9; --baseline:#c3c2b7;
+  --series-1:#2a78d6; --series-2:#1baf7a; --series-3:#eda100;
+  --meter-track:#cde2fb;
+  --shadow:0 1px 2px rgba(22,32,46,.05),0 8px 28px rgba(22,32,46,.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d1119; --card:#161c28; --chart-surface:#1a1a19;
+    --ink:#f2f4f8; --ink-2:#aeb6c4; --ink-3:#7d8594; --hairline:#2a3140;
+    --accent:#3987e5; --accent-deep:#6da7ec; --accent-wash:rgba(57,135,229,.14);
+    --brass:#c9a24d; --good:#0ca30c; --good-text:#0ca30c; --bad:#e66767;
+    --grid:#2c2c2a; --baseline:#383835;
+    --series-1:#3987e5; --series-2:#199e70; --series-3:#c98500;
+    --meter-track:#184f95;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f3f5f8; --card:#ffffff; --chart-surface:#fcfcfb;
+  --ink:#16202e; --ink-2:#4c586a; --ink-3:#8a93a2; --hairline:#dfe3ea;
+  --accent:#2a78d6; --accent-deep:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+  --brass:#a07c2e; --good:#0ca30c; --good-text:#006300; --bad:#d03b3b;
+  --grid:#e1e0d9; --baseline:#c3c2b7;
+  --series-1:#2a78d6; --series-2:#1baf7a; --series-3:#eda100;
+  --meter-track:#cde2fb;
+  --shadow:0 1px 2px rgba(22,32,46,.05),0 8px 28px rgba(22,32,46,.08);
+}
+:root[data-theme="dark"]{
+  --paper:#0d1119; --card:#161c28; --chart-surface:#1a1a19;
+  --ink:#f2f4f8; --ink-2:#aeb6c4; --ink-3:#7d8594; --hairline:#2a3140;
+  --accent:#3987e5; --accent-deep:#6da7ec; --accent-wash:rgba(57,135,229,.14);
+  --brass:#c9a24d; --good:#0ca30c; --good-text:#0ca30c; --bad:#e66767;
+  --grid:#2c2c2a; --baseline:#383835;
+  --series-1:#3987e5; --series-2:#199e70; --series-3:#c98500;
+  --meter-track:#184f95;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  font-weight:700; line-height:1.35; text-wrap:balance; margin:0;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 96px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;font-weight:600}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--ink-3);font-weight:500}
+
+/* ---- 頂欄與進度 ---- */
+header.top{
+  position:sticky;top:0;z-index:50;background:var(--paper);
+  border-bottom:1px solid var(--hairline);
+  padding:12px 20px;display:flex;align-items:center;gap:16px;
+}
+header.top .brand{font-size:14px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.steps{display:flex;gap:6px;align-items:center;flex:1;min-width:0;overflow:hidden}
+.step{
+  font-size:12px;color:var(--ink-3);padding:3px 10px;border-radius:99px;
+  border:1px solid var(--hairline);white-space:nowrap;
+}
+.step.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+.step.done{color:var(--accent-deep);border-color:var(--accent);background:var(--accent-wash)}
+.scorebox{font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ---- 卡片與版面 ---- */
+.card{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:26px 28px;margin:22px 0;
+}
+.card h2{font-size:24px;margin-bottom:6px}
+.card h3{font-size:18px}
+.lede{color:var(--ink-2);margin:.5em 0}
+.small{font-size:13px;color:var(--ink-3)}
+.divider{border:0;border-top:1px solid var(--hairline);margin:20px 0}
+.tag{
+  display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.1em;
+  color:var(--accent-deep);background:var(--accent-wash);
+  border-radius:4px;padding:2px 8px;margin-right:8px;vertical-align:2px;
+}
+.pts{font-size:12.5px;color:var(--ink-3);font-weight:500}
+
+/* ---- 按鈕 ---- */
+.btn{
+  appearance:none;border:0;border-radius:8px;cursor:pointer;
+  font:inherit;font-weight:700;font-size:15.5px;
+  padding:12px 26px;background:var(--accent);color:#fff;
+  transition:transform .08s ease,background .15s ease;
+}
+.btn:hover{background:var(--accent-deep)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent-deep);border:1.5px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent-wash)}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+
+/* ---- 選項（單選題） ---- */
+.opts{display:grid;gap:10px;margin:14px 0 4px}
+.opt{
+  text-align:left;background:var(--card);border:1.5px solid var(--hairline);
+  border-radius:8px;padding:13px 16px;font:inherit;font-size:15px;line-height:1.65;
+  cursor:pointer;color:var(--ink);transition:border-color .12s ease,background .12s ease;
+}
+.opt:hover{border-color:var(--accent)}
+.opt .ol{font-weight:700;color:var(--accent-deep);margin-right:8px}
+.opt.sel{border-color:var(--accent);background:var(--accent-wash)}
+.opt.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}
+.opt.dim{opacity:.75}
+.opt[disabled]{cursor:default}
+.opt .verdict{display:block;margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ink-2);
+  border-top:1px dashed var(--hairline);padding-top:8px}
+.opt .verdict b.ok{color:var(--good-text)} .opt .verdict b.no{color:var(--bad)}
+
+/* ---- 指標挑選（多選 chip 卡） ---- */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:14px 0}
+.kpi{
+  text-align:left;background:var(--card);border:1.5px solid var(--hairline);border-radius:8px;
+  padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.kpi:hover{border-color:var(--accent)}
+.kpi.sel{border-color:var(--accent);background:var(--accent-wash)}
+.kpi .kt{font-weight:700;font-size:14.5px;line-height:1.5}
+.kpi .kd{font-size:12.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+.kpi:disabled,.opt:disabled,.chip:disabled{color:var(--ink);opacity:1}
+.chip:disabled{color:var(--ink-2)}
+.chip.sel:disabled{color:#fff}
+.kpi.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}
+.kpi.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}
+.kpi.missed{border-color:var(--good);border-style:dashed}
+.kpi .verdict{font-size:13px;color:var(--ink-2);margin-top:8px;border-top:1px dashed var(--hairline);padding-top:7px;line-height:1.6}
+.kpi .flag{font-size:11.5px;font-weight:700;letter-spacing:.06em}
+.kpi .flag.ok{color:var(--good-text)} .kpi .flag.no{color:var(--bad)}
+.counter{font-size:14px;font-weight:700;color:var(--accent-deep)}
+
+/* ---- 分類題（SPTSi / 三地平線） ---- */
+.cls-item{
+  border:1.5px solid var(--hairline);border-radius:8px;padding:13px 16px;margin:10px 0;
+  background:var(--card);
+}
+.cls-item .ct{font-size:15px;line-height:1.65}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  border:1.5px solid var(--hairline);background:var(--card);color:var(--ink-2);
+  border-radius:99px;padding:4px 14px;transition:all .1s ease;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.cls-item.correct{border-color:var(--good)}
+.cls-item.wrong{border-color:var(--bad)}
+.cls-item .verdict{font-size:13.5px;color:var(--ink-2);margin-top:9px;border-top:1px dashed var(--hairline);padding-top:8px;line-height:1.6}
+
+/* ---- 圖表 ---- */
+.chartbox{
+  background:var(--chart-surface);border:1px solid var(--hairline);border-radius:8px;
+  padding:16px 14px 8px;margin:14px 0;position:relative;
+}
+.chartbox h4{margin:0 0 2px;font-size:15.5px;font-weight:700;font-family:inherit}
+.chartbox .sub{font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+.chartbox svg{width:100%;height:auto;display:block}
+.tooltip{
+  position:absolute;pointer-events:none;z-index:5;display:none;
+  background:var(--card);border:1px solid var(--hairline);border-radius:6px;
+  box-shadow:var(--shadow);padding:8px 12px;font-size:12.5px;line-height:1.6;
+  min-width:150px;max-width:230px;
+}
+.tooltip .tt-title{font-weight:700;margin-bottom:2px}
+.tooltip .row{display:flex;justify-content:space-between;gap:12px}
+.tooltip .row .v{font-weight:600;font-variant-numeric:tabular-nums}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+details.dtable{margin:6px 0 10px}
+details.dtable summary{font-size:13px;color:var(--accent-deep);cursor:pointer;font-weight:600}
+details.dtable table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px}
+details.dtable th,details.dtable td{border:1px solid var(--hairline);padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}
+details.dtable th:first-child,details.dtable td:first-child{text-align:left}
+.chart-note{font-size:12px;color:var(--ink-3);margin:2px 2px 8px}
+
+/* ---- 框架卡 / 討論卡 ---- */
+.framework{
+  border-left:3px solid var(--accent);background:var(--accent-wash);
+  border-radius:0 8px 8px 0;padding:16px 20px;margin:18px 0;
+}
+.framework .fk{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--accent-deep)}
+.framework h4{margin:4px 0 6px;font-size:16.5px}
+.framework p,.framework li{font-size:14px;color:var(--ink-2);margin:.35em 0;line-height:1.7}
+.framework ol,.framework ul{margin:.4em 0;padding-left:1.4em}
+.discuss{
+  border:1.5px dashed var(--brass);border-radius:8px;padding:18px 22px;margin:18px 0;
+  background:color-mix(in srgb,var(--brass) 5%,var(--card));
+}
+.discuss .dk{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--brass)}
+.discuss h4{margin:4px 0 8px;font-size:16.5px;font-family:"Noto Serif TC","Songti TC",serif}
+.discuss dl{margin:0;font-size:14px}
+.discuss dt{font-weight:700;color:var(--ink);margin-top:8px}
+.discuss dd{margin:2px 0 0 0;color:var(--ink-2);line-height:1.7}
+
+/* ---- 結業 ---- */
+.rank-badge{
+  display:inline-block;border:2px solid var(--brass);color:var(--brass);
+  border-radius:99px;padding:6px 22px;font-size:20px;font-weight:700;
+  font-family:"Noto Serif TC","Songti TC",serif;letter-spacing:.1em;margin:10px 0;
+}
+.score-hero{font-size:56px;font-weight:700;font-family:"Noto Serif TC",serif;line-height:1.1;font-variant-numeric:tabular-nums}
+.score-hero .of{font-size:20px;color:var(--ink-3);font-weight:500}
+.meters{display:grid;gap:12px;margin:18px 0}
+.meter .mlabel{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.meter .track{height:8px;border-radius:99px;background:var(--meter-track);overflow:hidden;margin-top:4px}
+.meter .fill{height:100%;border-radius:99px;background:var(--accent);transition:width .8s ease}
+.toolkit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.tool{
+  border:1px solid var(--hairline);border-radius:8px;padding:14px 16px;background:var(--card);
+}
+.tool .tn{font-weight:700;font-size:14.5px;color:var(--accent-deep)}
+.tool p{font-size:13px;color:var(--ink-2);margin:.4em 0 0;line-height:1.65}
+
+/* ---- 模範報告頁 ---- */
+.boardpage{
+  border:1px solid var(--hairline);border-radius:8px;background:var(--chart-surface);
+  padding:24px 28px;margin:16px 0;
+}
+.boardpage .bp-head{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;font-size:18px;line-height:1.5;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.bp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.bp-kpi{border:1px solid var(--hairline);border-radius:6px;padding:10px 12px;background:var(--card)}
+.bp-kpi .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.bp-kpi .l{font-size:12px;color:var(--ink-3);line-height:1.5}
+.bp-kpi .d{font-size:12px;font-weight:700}
+.bp-kpi .d.up{color:var(--good-text)} .bp-kpi .d.down{color:var(--bad)}
+.bp-sec{font-size:13px;letter-spacing:.15em;font-weight:700;color:var(--accent-deep);margin:16px 0 6px}
+.boardpage li{font-size:14px;line-height:1.75;color:var(--ink-2);margin:.35em 0}
+.boardpage ul,.boardpage ol{margin:.3em 0;padding-left:1.5em}
+
+.hidden{display:none!important}
+section.screen{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  section.screen{animation:none}
+  .btn,.meter .fill{transition:none}
+}
+@media (max-width:640px){
+  .card{padding:20px 18px}
+  .steps{display:none}
+  .score-hero{font-size:42px}
+}
+</style>
+
+<header class="top">
+  <span class="brand">轉型駕馭室</span>
+  <nav class="steps" id="steps" aria-label="關卡進度"></nav>
+  <span class="scorebox" id="scorebox">得分 0</span>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 序章 ================= -->
+<section class="screen" id="screen-intro">
+  <div class="card">
+    <p class="eyebrow">Transformation Room・EMBA 互動討論遊戲・模組二</p>
+    <h1 style="font-size:34px;margin:8px 0 4px">轉型駕馭室：<br>商業創新與轉型實戰</h1>
+    <p class="kicker">指標設計 × 圖表洞察 × 改善建議 × 成長布局</p>
+    <hr class="divider">
+    <p class="lede"><b>情境</b>：你是「宏華國際」的處級主管——客服與資通訊委外產業，人力密集、
+    毛利承壓、缺工浪潮迎面而來。公司啟動四大 AI 轉型專案已滿半年，
+    火車頭是專案一「話務預測與智慧排班」。</p>
+    <p class="lede">下週的季度經營會議上，母公司與董事會要看的不是「做了多少事」，
+    而是<b>「轉型有沒有成果、下一步怎麼走」</b>。
+    你有 90 分鐘，把手上的營運數據變成一份「看了就知道該做什麼決定」的報告，
+    並替公司選出下一步的成長布局。</p>
+    <p class="small">情境改編自《轉型再成長》課程講義；公司背景取材真實產業，所有數字均為教學虛構。
+    本模組銜接《<a href="index.html" style="color:var(--accent-deep)">數據駕馭室</a>》（模組一）的報表基本功，
+    加入策略框架：SPTSi、價值×可行性矩陣、三重地平線。</p>
+    <hr class="divider">
+    <h3>四個關卡（滿分 100）</h3>
+    <div class="opts" style="cursor:default">
+      <div class="opt dim" style="cursor:default"><span class="ol">一</span><b>指標設計（25 分）</b>——替話務專案挑出董事會儀表板的 5 個成功指標（SPTSi 的 Si）</div>
+      <div class="opt dim" style="cursor:default"><span class="ol">二</span><b>圖表洞察（30 分）</b>——選對圖、再從真實互動圖表中挑出最有價值的洞察</div>
+      <div class="opt dim" style="cursor:default"><span class="ol">三</span><b>改善建議（30 分）</b>——價值×可行性選案、SPTSi 拆解、寫出董事會行動標題</div>
+      <div class="opt dim" style="cursor:default"><span class="ol">四</span><b>成長布局（15 分）</b>——用三重地平線替公司排出 H1／H2／H3 成長地圖</div>
+    </div>
+    <p class="small">每題作答後立即鎖定並揭示顧問講評（不只講對錯，也講為什麼錯）。
+    每關結束附一張「課堂討論卡」——3 人一組即可展開的分組討論，供講師課堂使用。</p>
+    <div class="btnrow">
+      <button class="btn" onclick="go('s1')">進入第一關：指標設計</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第一關：指標設計 ================= -->
+<section class="screen hidden" id="screen-s1">
+  <div class="card">
+    <p class="eyebrow">第一關・指標設計 <span class="pts">／25 分</span></p>
+    <h2>董事會儀表板只放得下 5 個指標</h2>
+    <p class="lede">專案一「話務預測與智慧排班」要在經營會議上交出成績單。
+    幕僚整理了 12 個候選指標，儀表板只放得下 <b>5 個</b>。
+    講義的提醒言猶在耳：<i>「成功指標不能只看最終財務績效，
+    企業需要建立可推進行動的里程碑指標。」</i></p>
+    <p class="lede">請挑出你要放上儀表板的 5 個。<span class="counter" id="s1-counter">已選 0／5</span></p>
+    <div class="kpi-grid" id="s1-grid"></div>
+    <div class="btnrow">
+      <button class="btn" id="s1-submit" disabled onclick="s1Submit()">送出儀表板</button>
+      <span class="small" id="s1-hint">選滿 5 個才能送出</span>
+    </div>
+    <div id="s1-after" class="hidden">
+      <hr class="divider">
+      <p id="s1-result" style="font-weight:700"></p>
+      <div class="framework">
+        <p class="fk">框架卡</p>
+        <h4>好指標四問（Si 的品質檢查）</h4>
+        <ol>
+          <li><b>可行動？</b>數字變差時，你知道該找誰、做什麼。答不出來的是「儀表花瓶」。</li>
+          <li><b>領先？</b>是事前預警（班表風險提前天數）還是事後驗屍（上月加班費）？儀表板要有預警燈，不能只有後照鏡。</li>
+          <li><b>口徑統一？</b>跨部門是否同一套定義？「統一指標口徑」正是資料治理專案的核心——口徑不一，會議就變成對數字而不是對決策。</li>
+          <li><b>財務掛勾？</b>業務指標最終要連到財務效益：服務成本下降、流失率降低、人力應用率提升。連不上的，董事會聽不見。</li>
+        </ol>
+        <p>另記三個反射動作：<b>累計值不會跌</b>（虛榮指標）、<b>活動不等於成果</b>（訓練次數≠準確率）、<b>絕對值要換成比率</b>才能跨期比較。</p>
+      </div>
+      <div class="discuss">
+        <p class="dk">課堂討論卡・一</p>
+        <h4>替你單位「最花時間的一張報表」重新設計指標</h4>
+        <dl>
+          <dt>討論題目</dt><dd>選你每週（月）最花時間編製的一張報表，替它重新設計三個指標：一個領先指標、一個可行動指標、一個能掛勾財務的指標。</dd>
+          <dt>進行方式</dt><dd>3 人一組、10 分鐘：先各自寫，再互相用「好指標四問」挑戰對方。</dd>
+          <dt>產出</dt><dd>每組一張三行卡：「領先＿＿／行動＿＿／財務＿＿」，並淘汰原報表中的一個虛榮指標。</dd>
+          <dt>提示</dt><dd>想不出來？從報表裡「只會漲不會跌」的數字下手——那多半就是該淘汰的。</dd>
+        </dl>
+      </div>
+      <div class="btnrow"><button class="btn" onclick="go('s2')">進入第二關：圖表洞察</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 第二關：圖表洞察 ================= -->
+<section class="screen hidden" id="screen-s2">
+  <div class="card">
+    <p class="eyebrow">第二關・圖表洞察 <span class="pts">／30 分</span></p>
+    <h2>圖選錯，洞察就到不了；圖選對，洞察還要自己挖</h2>
+    <p class="lede">先兩題「任務選圖」，再從兩張真實互動圖表（可以動手探索）中，
+    挑出你會放進董事會報告的那一條洞察。</p>
+  </div>
+
+  <div class="card" id="s2q1">
+    <p class="tag">題 2-1</p><span class="pts">5 分・任務選圖</span>
+    <h3 style="margin-top:8px">董事會想看「實際話務、預測話務與排班承接量，近 12 週的走勢與轉折」。你選哪種圖？</h3>
+    <div class="opts" id="s2q1-opts"></div>
+  </div>
+
+  <div class="card" id="s2q2">
+    <p class="tag">題 2-2</p><span class="pts">5 分・任務選圖</span>
+    <h3 style="margin-top:8px">你想檢視 18 家門市「人效與毛利率的關係」，並同時看出各店案件量規模。你選哪種圖？</h3>
+    <div class="opts" id="s2q2-opts"></div>
+  </div>
+
+  <div class="card" id="s2q3">
+    <p class="tag">題 2-3</p><span class="pts">10 分・洞察判讀</span>
+    <h3 style="margin-top:8px">動手探索這張圖，選出你會放進董事會報告的洞察</h3>
+    <p class="small">滑鼠（或手指）在圖上移動可逐週檢視數值。三條線都已換算為同一單位（千通／週），遵守一軸原則。</p>
+    <div class="chartbox" id="chartA">
+      <h4>話務需求 vs. 排班承接量（近 12 週）</h4>
+      <p class="sub">單位：千通／週。排班承接量＝當週排班人力可承接的話務上限。</p>
+      <div id="chartA-svg"></div>
+      <div class="tooltip" id="chartA-tt"></div>
+    </div>
+    <details class="dtable"><summary>展開數據表</summary><div id="chartA-table"></div></details>
+    <div class="opts" id="s2q3-opts"></div>
+  </div>
+
+  <div class="card" id="s2q4">
+    <p class="tag">題 2-4</p><span class="pts">10 分・洞察判讀</span>
+    <h3 style="margin-top:8px">再看門市承接性這張圖，選出最有價值的洞察</h3>
+    <p class="small">每個氣泡是一家門市，滑過可看明細。氣泡大小＝月案件量。</p>
+    <div class="chartbox" id="chartB">
+      <h4>門市人效 × 毛利率（18 家門市，本季）</h4>
+      <p class="sub">X 軸：人均日處理件數（件／人日）；Y 軸：毛利率（%）；氣泡大小：月案件量（千件）。</p>
+      <div id="chartB-svg"></div>
+      <div class="tooltip" id="chartB-tt"></div>
+    </div>
+    <details class="dtable"><summary>展開數據表</summary><div id="chartB-table"></div></details>
+    <div class="opts" id="s2q4-opts"></div>
+  </div>
+
+  <div class="card hidden" id="s2-after">
+    <p id="s2-result" style="font-weight:700"></p>
+    <div class="framework">
+      <p class="fk">框架卡</p>
+      <h4>任務選圖法 ＋ 洞察四件套</h4>
+      <p><b>任務選圖法</b>：先問「這張圖要回答什麼問題」——
+      趨勢與轉折→折線；排名比較→條形；占比→堆疊條或百分比條；
+      關係（相關）→散布；分布→直方。<b>一軸原則</b>：永遠不用雙軸圖——
+      兩把尺可以任意縮放，交叉點是畫出來的，不是數據；量綱不同就換算成同一單位，或拆成兩張圖。</p>
+      <p><b>So-What 測試</b>：把你的洞察念給主管聽，他若回「所以呢？」就是不及格。
+      及格的洞察有四件套：<b>對比</b>（和誰比、差多少）、<b>影響</b>（換算成錢或服務水準）、
+      <b>假設</b>（為什麼會這樣——可驗證）、<b>下一步</b>（誰、何時、做什麼）。</p>
+      <p>兩個最常見的陷阱：<b>平均值掩蓋分歧</b>（整體 93% 準確率藏著尖峰 82%），
+      <b>跳過根因開藥方</b>（模型失準的原因是缺特徵，不是模型不夠大）。</p>
+    </div>
+    <div class="discuss">
+      <p class="dk">課堂討論卡・二</p>
+      <h4>用 So-What 測試互審你的月報圖表</h4>
+      <dl>
+        <dt>討論題目</dt><dd>帶一張你單位現行月報裡的圖表（手機拍下來即可），讓同組夥伴看 30 秒。</dd>
+        <dt>進行方式</dt><dd>3 人一組、10 分鐘輪流：看圖的人要在 30 秒內說出「所以該做什麼決定」；說不出來，圖的主人要診斷是「圖形選錯」「缺對比」還是「缺影響量化」。</dd>
+        <dt>產出</dt><dd>每人一句改造宣言：「我的圖缺＿＿，下次改成＿＿。」</dd>
+        <dt>提示</dt><dd>雙軸圖、3D 圓餅、十色堆疊——先自首，再改造。</dd>
+      </dl>
+    </div>
+    <div class="btnrow"><button class="btn" onclick="go('s3')">進入第三關：改善建議</button></div>
+  </div>
+</section>
+
+<!-- ================= 第三關：改善建議 ================= -->
+<section class="screen hidden" id="screen-s3">
+  <div class="card">
+    <p class="eyebrow">第三關・改善建議 <span class="pts">／30 分</span></p>
+    <h2>診斷之後，要開對藥方、排對順序、說對話</h2>
+    <p class="lede">洞察挖出來了。這一關做三件顧問每天在做的事：
+    用<b>價值×可行性</b>選出優先專案、用 <b>SPTSi</b> 把策略拆到可執行、
+    最後替董事會報告寫下<b>行動標題</b>。</p>
+  </div>
+
+  <div class="card" id="s3q1">
+    <p class="tag">題 3-1</p><span class="pts">10 分・價值×可行性</span>
+    <h3 style="margin-top:8px">六個候選機會，本季資源只夠啟動兩個。你選哪兩個？</h3>
+    <p class="small">評估兩軸——<b>價值</b>（財務效益、顧客體驗、見效速度、綜效）×
+    <b>可行性</b>（主管能否主持、資料與技術整備度、採用與推廣容易度）。選 2 個。</p>
+    <div class="kpi-grid" id="s3q1-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+    <div class="btnrow">
+      <button class="btn" id="s3q1-submit" disabled onclick="s3q1Submit()">確定啟動這兩案</button>
+      <span class="small" id="s3q1-hint">選滿 2 個才能送出</span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="s3q2">
+    <p class="tag">題 3-2</p><span class="pts">10 分・SPTSi 拆解</span>
+    <h3 style="margin-top:8px">把話務專案的 8 條敘述，放回 SPTSi 的正確層</h3>
+    <p class="small"><b>S 選方向</b>（確定戰略目標，決定做什麼、不做什麼）→
+    <b>P 畫路線</b>（找到關鍵路徑，資源投放在最有效的地方）→
+    <b>T 推行動</b>（把計畫轉為具體行動，明確到部門與動作）→
+    <b>Si 看成果</b>（設定衡量標準，隨時檢視成效）。</p>
+    <div id="s3q2-items"></div>
+    <div class="btnrow">
+      <button class="btn" id="s3q2-submit" disabled onclick="s3q2Submit()">送出拆解</button>
+      <span class="small" id="s3q2-hint">8 條全部歸位才能送出</span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="s3q3">
+    <p class="tag">題 3-3</p><span class="pts">10 分・行動標題</span>
+    <h3 style="margin-top:8px">董事會報告的首頁標題，你選哪一個？</h3>
+    <p class="small">金字塔原理：結論先行。標題本身就該是一個「可以被反駁的主張」，而不是主題或目錄。</p>
+    <div class="opts" id="s3q3-opts"></div>
+  </div>
+
+  <div class="card hidden" id="s3-after">
+    <p id="s3-result" style="font-weight:700"></p>
+    <div class="framework">
+      <p class="fk">框架卡</p>
+      <h4>價值×可行性 ＋ SPTSi ＋ 行動標題</h4>
+      <p><b>價值×可行性矩陣</b>：高值高行→優先做；高值低行→育成（先補資料與能力）；
+      低值高行→順手做或授權；低值低行→擱置。轉型五大致命錯誤中有兩條正是矩陣的反面教材——
+      「錯誤的專注」（資源流向偏好而非核心價值）與「資源分散」（範疇過廣、無法聚焦）。</p>
+      <p><b>SPTSi</b>：選方向 S → 畫路線 P → 推行動 T → 看成果 Si。
+      策略推不動的常見死法：S 講得慷慨激昂，T 沒有部門與時程，Si 只剩年底財務數字。
+      探索性專案尤其要用「里程碑指標」而非最終財務績效驗收。</p>
+      <p><b>行動標題三要素</b>：結論＋數字＋下一步。念完標題，聽眾就聽完了報告；
+      內文只是證據。「進度報告」是主題，「如期上線、準確率 91%、建議擴大」才是主張。</p>
+    </div>
+    <div class="discuss">
+      <p class="dk">課堂討論卡・三</p>
+      <h4>替你單位的下一個 AI 機會，寫一行驗收承諾</h4>
+      <dl>
+        <dt>討論題目</dt><dd>選你單位一個「痛點明確、資料存在」的候選機會，替它寫出讓母公司與董事會安心的一行驗收承諾。</dd>
+        <dt>進行方式</dt><dd>3 人一組、10 分鐘：先用價值×可行性互相打分，再各寫一行「Q＿前，由＿＿交付＿＿，用＿＿指標驗收」。</dd>
+        <dt>產出</dt><dd>每組選出 1 個「最值得做」的機會＋一行驗收承諾，全班分享。</dd>
+        <dt>提示</dt><dd>想不出來？從你每週最花時間的報表、審核或彙整作業開始找。當責者（DRI）要寫到「一個人名」，不能寫「大家」。</dd>
+      </dl>
+    </div>
+    <div class="btnrow"><button class="btn" onclick="go('s4')">進入第四關：成長布局</button></div>
+  </div>
+</section>
+
+<!-- ================= 第四關：成長布局 ================= -->
+<section class="screen hidden" id="screen-s4">
+  <div class="card">
+    <p class="eyebrow">第四關・成長布局 <span class="pts">／15 分</span></p>
+    <h2>H1 要守住，H2 要育成，H3 要下注</h2>
+    <p class="lede">改善建議解決「這一季」，董事會還想知道「這五年」。
+    三重地平線提醒我們：<b>H1 既有核心</b>要提效降本養現金流、
+    <b>H2 新興事業</b>要從試點推向規模化、<b>H3 未來機會</b>要現在就小額下注與實驗。
+    只顧 H1 的公司，會贏得每一季、輸掉下一個十年。</p>
+    <p class="lede">請把公司的 6 個成長題目，放進正確的地平線。</p>
+    <div id="s4-items"></div>
+    <div class="btnrow">
+      <button class="btn" id="s4-submit" disabled onclick="s4Submit()">送出成長地圖</button>
+      <span class="small" id="s4-hint">6 個題目全部歸位才能送出</span>
+    </div>
+    <div id="s4-after" class="hidden">
+      <hr class="divider">
+      <p id="s4-result" style="font-weight:700"></p>
+      <div class="framework">
+        <p class="fk">框架卡</p>
+        <h4>三重地平線 × 機會與資源的雙重檢核</h4>
+        <ul>
+          <li><b>H1 既有核心</b>：用 AI 替現有主力業務提效降本——目標是強化優勢，養出投資 H2／H3 的現金流。</li>
+          <li><b>H2 新興事業</b>：把驗證過的能力外溢到新客群、新產業——先試點、再規模化，中期可見結果。</li>
+          <li><b>H3 未來機會</b>：商品化、平台化的長期下注——小注多下，用里程碑驗收，敢於停損。</li>
+        </ul>
+        <p>選題時做雙重檢核：由外而內看<b>機會</b>（市場潛力×進入難度），
+        由內而外看<b>資源</b>(內部綜效×資源需求）。H3 的正確姿勢是「下注與實驗」，
+        不是「立刻全力投入」——把 H3 當 H1 做，是燒錢最快的方式。</p>
+      </div>
+      <div class="discuss">
+        <p class="dk">課堂討論卡・四</p>
+        <h4>畫出你單位的 H1／H2／H3 成長地圖</h4>
+        <dl>
+          <dt>討論題目</dt><dd>哪個現有服務可以 AI 提效（H1）？哪個能力可以跨產業輸出（H2）？哪個值得下注商品化（H3）？</dd>
+          <dt>進行方式</dt><dd>3 人一組、10 分鐘，每人認領一個地平線，各寫一項，互相挑戰「這真的是那個地平線嗎」。</dd>
+          <dt>產出</dt><dd>每組一張三行卡：H1 提效＿＿／H2 育成＿＿／H3 下注＿＿。</dd>
+          <dt>提示</dt><dd>參考本關路徑：話務預測提效（H1）→ 跨產業客服委外（H2）→ 客服系統商品化（H3）。</dd>
+        </dl>
+      </div>
+      <div class="btnrow"><button class="btn" onclick="finish()">完成訓練，領取結業報告</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 結業 ================= -->
+<section class="screen hidden" id="screen-final">
+  <div class="card" style="text-align:center">
+    <p class="eyebrow">結業評定</p>
+    <div class="score-hero"><span id="f-score">0</span><span class="of">／100</span></div>
+    <div class="rank-badge" id="f-rank">—</div>
+    <p class="lede" id="f-comment" style="max-width:640px;margin:8px auto"></p>
+    <div class="meters" id="f-meters" style="text-align:left;max-width:560px;margin:20px auto"></div>
+    <div class="btnrow" style="justify-content:center">
+      <button class="btn ghost" onclick="location.reload()">再玩一次，挑戰「轉型合夥人」</button>
+      <a class="btn ghost" href="index.html" style="text-decoration:none">回到模組一：數據駕馭室</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>模範解答：董事會一頁報告</h2>
+    <p class="lede">四關所學收斂成一頁。標題是主張，KPI 列是儀表，診斷是證據，建議是行動，成長地圖是視野。</p>
+    <div class="boardpage">
+      <div class="bp-head">話務模型第一階段如期上線：尖峰預測準確率 91%、排班工時 −32%；<br>建議 Q3 將促銷檔期納入模型，並在 4 家門市試點按件計酬</div>
+      <p class="bp-sec">儀表板 KPI</p>
+      <div class="bp-kpis">
+        <div class="bp-kpi"><div class="n">91%</div><div class="l">尖峰時段預測準確率</div><div class="d up">▲ 達標（目標 ≥90%）</div></div>
+        <div class="bp-kpi"><div class="n">14 天</div><div class="l">班表風險預警提前天數</div><div class="d up">▲ 由 3 天提升</div></div>
+        <div class="bp-kpi"><div class="n">78%</div><div class="l">人力應用率</div><div class="d up">▲ +5 pp</div></div>
+        <div class="bp-kpi"><div class="n">79%</div><div class="l">尖峰 20 秒接通率</div><div class="d down">▼ 促銷週跌破 80%</div></div>
+        <div class="bp-kpi"><div class="n">−32%</div><div class="l">排班作業工時</div><div class="d up">▲ 自動化上線</div></div>
+      </div>
+      <p class="bp-sec">診斷（證據）</p>
+      <ul>
+        <li>W9 起促銷檔期使實際話務較預測高 16–18%，班表仍照舊排——尖峰接通率跌破 80%，季加班費估增 240 萬。根因假設：行銷檔期未納入模型特徵。</li>
+        <li>門市毛利率與案件量幾乎無關、與人效高度相關：人效前 1/3 門市毛利率 31%，後 1/3 僅 17%。4 家量大低效門市若人效升至全網中位數，年毛利估增 1,800 萬。</li>
+      </ul>
+      <p class="bp-sec">建議（SMART）</p>
+      <ol>
+        <li>7/31 前由資訊處將行銷檔期日曆接入話務模型，建立 T-14 天事件預警；8 月尖峰預測誤差由 14% 降回 8% 以內。</li>
+        <li>Q3 由作業管理處在三重、西屯、前鎮、中路 4 家門市試點「按件計酬＋新排班」，人效提升至全網中位數 10.4 件／人日，年化毛利 +1,800 萬。</li>
+        <li>Q4 前完成申訴知識庫 PoC 驗收（首答正確率 ≥85%）；同步以 50 萬內預算啟動客服系統商品化可行性研究（H3 小額下注）。</li>
+      </ol>
+      <p class="bp-sec">成長地圖（五年視野）</p>
+      <ul>
+        <li><b>H1 守住</b>：承攬業務 AI 提效——話務預測、門市承接性、品質稽核自動化。</li>
+        <li><b>H2 育成</b>：客服 AI 化＋按件計酬，試點承接金融與電商跨產業委外。</li>
+        <li><b>H3 下注</b>：客服系統（HCRM）商品化、多模態 AI 客服代理人實驗。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>帶得走的方法卡（Consultant's Toolkit）</h2>
+    <div class="toolkit">
+      <div class="tool"><div class="tn">好指標四問</div><p>可行動？領先？口徑統一？財務掛勾？——再記三個反射：累計值不會跌、活動≠成果、絕對值換比率。</p></div>
+      <div class="tool"><div class="tn">任務選圖法</div><p>趨勢→折線；排名→條形；占比→堆疊／百分比條；關係→散布；分布→直方。先問圖要回答什麼問題。</p></div>
+      <div class="tool"><div class="tn">一軸原則</div><p>永不使用雙軸圖。量綱不同就換算同一單位（人力→可承接話務量），或拆成兩張圖、做小倍數。</p></div>
+      <div class="tool"><div class="tn">洞察四件套</div><p>對比＋影響＋假設＋下一步。念給主管聽，能擋住「所以呢？」才算洞察。小心平均值掩蓋分歧。</p></div>
+      <div class="tool"><div class="tn">金字塔原理與行動標題</div><p>結論先行：標題＝結論＋數字＋下一步。內文是證據，不是劇透前的鋪陳。</p></div>
+      <div class="tool"><div class="tn">價值 × 可行性矩陣</div><p>高值高行優先做、高值低行先育成、低值高行順手做、低值低行擱置。防「錯誤的專注」與「資源分散」。</p></div>
+      <div class="tool"><div class="tn">SPTSi 策略落地</div><p>選方向 S→畫路線 P→推行動 T→看成果 Si。行動要有部門與時程，探索性專案用里程碑指標驗收。</p></div>
+      <div class="tool"><div class="tn">三重地平線</div><p>H1 提效守現金流、H2 試點推規模、H3 小注多下敢停損。機會（潛力×難度）與資源（綜效×需求）雙重檢核。</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>講師版：四張課堂討論卡總覽</h2>
+    <p class="lede">每關對應一張，3 人一組、每張 10–15 分鐘。建議節奏：學員先獨立玩一輪（前測）→ 講師以模範一頁報告複盤 → 分組討論 → 重玩挑戰「轉型合夥人」。</p>
+    <div class="discuss"><p class="dk">一・指標設計</p><h4>替最花時間的報表重新設計「領先／行動／財務」三指標，並淘汰一個虛榮指標。</h4></div>
+    <div class="discuss"><p class="dk">二・圖表洞察</p><h4>帶一張現行月報圖表互審：30 秒內說不出「該做什麼決定」，就診斷缺了四件套的哪一件。</h4></div>
+    <div class="discuss"><p class="dk">三・改善建議</p><h4>用價值×可行性選出單位的下一個 AI 機會，寫一行驗收承諾：「Q＿前，由＿＿交付＿＿，用＿＿指標驗收」。</h4></div>
+    <div class="discuss"><p class="dk">四・成長布局</p><h4>畫出單位的 H1／H2／H3 三行卡：H1 提效＿＿／H2 育成＿＿／H3 下注＿＿。</h4></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ================= 共用狀態 ================= */
+const state={score:{s1:0,s2:0,s3:0,s4:0},cur:"intro"};
+const MAX={s1:25,s2:30,s3:30,s4:15};
+const STEPS=[["intro","序章"],["s1","一・指標"],["s2","二・洞察"],["s3","三・建議"],["s4","四・布局"],["final","結業"]];
+
+function total(){return Math.round(state.score.s1+state.score.s2+state.score.s3+state.score.s4)}
+function renderTop(){
+  const idx=STEPS.findIndex(s=>s[0]===state.cur);
+  document.getElementById("steps").innerHTML=STEPS.map((s,i)=>
+    `<span class="step ${i===idx?"on":i<idx?"done":""}">${s[1]}</span>`).join("");
+  document.getElementById("scorebox").textContent="得分 "+total();
+}
+function go(id){
+  document.querySelectorAll("section.screen").forEach(s=>s.classList.add("hidden"));
+  document.getElementById("screen-"+id).classList.remove("hidden");
+  state.cur=id;renderTop();window.scrollTo({top:0,behavior:"smooth"});
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ================= 第一關：指標設計 ================= */
+const S1=[
+ {t:"話務預測準確率（尖峰時段 MAPE）",d:"模型預測與實際話務的誤差",good:true,
+  v:"<b class='ok'>該選。</b>專案成敗的根，Si1 本尊。注意口徑：整體平均會掩蓋尖峰，指標要直接定義在最痛的時段。"},
+ {t:"班表風險預警提前天數",d:"系統多早之前警示班表可能爆線",good:true,
+  v:"<b class='ok'>該選。</b>典型的領先指標——事後知道爆線沒有用，提前 N 天才來得及調度支援與跨區調人。"},
+ {t:"人力應用率（Occupancy）",d:"排班人力實際投入服務的比率",good:true,
+  v:"<b class='ok'>該選。</b>業務指標掛勾財務的橋樑：預測再準，若沒轉成人力配置的改善，就只是漂亮的模型。"},
+ {t:"尖峰時段 20 秒接通率",d:"服務水準（SL），客戶合約關鍵條款",good:true,
+  v:"<b class='ok'>該選。</b>顧客體驗的結果指標，委外業的生命線。降本若犧牲服務水準，母公司第一個不答應——儀表板要讓兩者互相制衡。"},
+ {t:"每通有效服務成本",d:"總服務成本 ÷ 有效服務通數",good:true,
+  v:"<b class='ok'>該選。</b>財務效益指標，直接支撐「從人頭計價到按件計酬」的轉型故事，董事會最聽得懂的一格。"},
+ {t:"累計匯入資料筆數",d:"四類資料（話務／競業／商品／政策）累計量",good:false,
+  v:"<b class='no'>虛榮指標。</b>只會漲不會跌，說明投入、不說明成果。資料筆數破千萬而預測不準，數字再大也沒有意義。"},
+ {t:"AI 模型訓練與改版次數",d:"本季模型迭代的次數",good:false,
+  v:"<b class='no'>活動不等於成果。</b>訓練 100 次而準確率不動，是警訊不是成績。把「忙碌」放上儀表板，是對董事會時間的浪費。"},
+ {t:"全體員工 AI 課程總時數",d:"本季教育訓練投入",good:false,
+  v:"<b class='no'>投入指標。</b>培訓重要，但它是手段；儀表板要放的是手段帶來的結果（準確率、工時、成本）。時數放進人才發展報告更合適。"},
+ {t:"系統上線功能數",d:"本季釋出的功能模組數量",good:false,
+  v:"<b class='no'>產出（output）不是效益（outcome）。</b>董事會不關心系統有幾顆按鈕，關心接通率有沒有升、成本有沒有降。"},
+ {t:"全公司累計總通話量",d:"所有專案線路的通話總量",good:false,
+  v:"<b class='no'>規模指標，且非本專案可控。</b>話務量漲跌主要由客戶端活動決定；放上來只會稀釋焦點，還可能被誤讀成績效。"},
+ {t:"客服中心加班總時數",d:"本季加班時數合計",good:false,
+  v:"<b class='no'>方向對、口徑錯。</b>絕對值受人數與話務規模干擾，跨期不可比。改成「加班費占人事成本比」或人均加班時數，它就值得一格。"},
+ {t:"客服人員滿意度",d:"季度員工調查分數",good:false,
+  v:"<b class='no'>重要，但不屬於這面儀表板。</b>歸因鏈太長、頻率太低，放在留才與人才發展儀表板更能被行動。一面儀表板只講一個故事。"},
+];
+const s1sel=new Set();
+function s1Render(){
+  document.getElementById("s1-grid").innerHTML=S1.map((k,i)=>
+    `<button class="kpi" id="k${i}" onclick="s1Toggle(${i})">
+      <div class="kt">${esc(k.t)}</div><div class="kd">${esc(k.d)}</div>
+    </button>`).join("");
+}
+function s1Toggle(i){
+  if(state.s1done)return;
+  if(s1sel.has(i))s1sel.delete(i);
+  else{if(s1sel.size>=5)return;s1sel.add(i)}
+  document.getElementById("k"+i).classList.toggle("sel",s1sel.has(i));
+  document.getElementById("s1-counter").textContent=`已選 ${s1sel.size}／5`;
+  document.getElementById("s1-submit").disabled=s1sel.size!==5;
+  document.getElementById("s1-hint").textContent=s1sel.size===5?"":"選滿 5 個才能送出";
+}
+function s1Submit(){
+  state.s1done=true;let pts=0;
+  S1.forEach((k,i)=>{
+    const el=document.getElementById("k"+i);el.disabled=true;el.style.cursor="default";
+    const picked=s1sel.has(i);
+    if(picked&&k.good){pts+=5;el.classList.add("correct")}
+    else if(picked&&!k.good){el.classList.add("wrong")}
+    else if(!picked&&k.good){el.classList.add("missed")}
+    const flag=picked?(k.good?'<span class="flag ok">✓ 選對了</span>':'<span class="flag no">✗ 不該上儀表板</span>')
+                     :(k.good?'<span class="flag ok">◇ 該選而未選</span>':'<span class="flag">－未選（正確）</span>');
+    el.insertAdjacentHTML("beforeend",`<div class="verdict">${flag}　${k.v}</div>`);
+  });
+  state.score.s1=pts;renderTop();
+  document.getElementById("s1-result").textContent=`本關得分 ${pts}／25——${pts>=20?"儀表板可以直接上會議了。":pts>=10?"方向對了，注意分辨投入與成果。":"先記住：儀表板放結果，不放忙碌。"}`;
+  document.getElementById("s1-after").classList.remove("hidden");
+  document.getElementById("s1-submit").style.display="none";
+  document.getElementById("s1-hint").style.display="none";
+}
+
+/* ================= 第二關 ================= */
+/* --- 單選題共用 --- */
+function mcq(containerId,options,onDone){
+  const box=document.getElementById(containerId);
+  box.innerHTML=options.map((o,i)=>
+    `<button class="opt" data-i="${i}"><span class="ol">${"ABCD"[i]}</span>${o.t}</button>`).join("");
+  box.querySelectorAll(".opt").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(box.dataset.done)return;box.dataset.done="1";
+      const pick=+btn.dataset.i;
+      box.querySelectorAll(".opt").forEach((b,i)=>{
+        b.disabled=true;
+        const o=options[i];
+        if(o.ok)b.classList.add("correct");
+        else if(i===pick)b.classList.add("wrong");
+        else b.classList.add("dim");
+        b.insertAdjacentHTML("beforeend",`<span class="verdict">${o.ok?"<b class='ok'>✓ 正解　</b>":"<b class='no'>✗　</b>"}${o.v}</span>`);
+      });
+      onDone(options[pick].ok);
+    });
+  });
+}
+const S2Q1=[
+ {t:"三條折線、同一座標軸（三個量都換算為千通／週）",ok:true,
+  v:"趨勢與轉折的任務就交給折線。關鍵手法是把人力換算成「可承接話務量」——同單位、同一把尺，需求與供給的剪刀差一眼可見。"},
+ {t:"12 週 × 3 組的群組柱狀圖",ok:false,
+  v:"36 根柱子排成柵欄，轉折點淹沒其中。柱狀圖的任務是「少數期間的量值比較」，不是連續趨勢。"},
+ {t:"話務量用柱狀、排班人力用第二條 Y 軸畫折線",ok:false,
+  v:"雙軸圖是報表第一大忌：兩把尺可以任意縮放，「交叉」與「貼近」都是畫出來的，不是數據。委外報價會議上被客戶識破一次，信任就沒了。"},
+ {t:"每週一張圓餅圖，共 12 張排開",ok:false,
+  v:"圓餅連單期占比都吃力（人眼不擅比角度），串 12 張看趨勢是酷刑。此題連「占比」的任務都不存在。"},
+];
+const S2Q2=[
+ {t:"散布圖：X 軸人效、Y 軸毛利率、氣泡大小＝案件量",ok:true,
+  v:"「關係（相關）」的任務就交給散布圖；氣泡承載第三維（規模）。一張圖同時回答「有沒有關係」與「量大是否等於賺錢」。"},
+ {t:"18 家門市依毛利率排序的條形圖",ok:false,
+  v:"排名很清楚，但看不出「人效與毛利」的關係，回答不了「為什麼」。若任務是「找出最差三家」，它才是正解——圖沒有錯，錯在配錯任務。"},
+ {t:"毛利率與人效各畫一張折線圖（X 軸為門市）",ok:false,
+  v:"門市不是連續量，折線暗示了不存在的順序與趨勢。把類別資料畫成折線，是最常見的誤用之一。"},
+ {t:"18 軸雷達圖，每軸一家門市",ok:false,
+  v:"雷達圖軸序任意、面積誤導，18 軸更是災難，顧問報告黑名單。"},
+];
+const S2Q3=[
+ {t:"實際話務近三週明顯上升，值得持續關注。",ok:false,
+  v:"這是圖的「標題」，不是洞察。So-What 測試不通過——主管會問：「所以呢？要我做什麼？」缺了對比、影響與下一步。"},
+ {t:"W9 起促銷檔期使實際話務較預測高 16–18%，班表仍照預測排——尖峰接通率跌破 80%，季加班費估增 240 萬。假設：行銷檔期未納入模型特徵。下一步：接入行銷日曆、建立 T-14 天事件預警。",ok:true,
+  v:"對比（實際 vs 預測、差多少）＋影響（接通率與 240 萬）＋可驗證假設（缺檔期特徵）＋下一步（誰做什麼）。這一條可以原封不動放進董事會報告。"},
+ {t:"預測模型不夠準，建議改用更大、更先進的 AI 模型。",ok:false,
+  v:"跳過根因直接開技術藥方——五大致命錯誤裡的「技術優先」。圖上看得出失準從促銷週才開始：缺的是特徵（檔期資訊），不是模型不夠大。"},
+ {t:"12 週平均預測準確率約 93%，模型表現良好，如期達標。",ok:false,
+  v:"平均值掩蓋分歧：前 8 週的準拉高了平均，掩蓋正在發生的尖峰失準。董事會要的是風險與行動，不是安慰。"},
+];
+const S2Q4=[
+ {t:"案件量最大的三、四家門市毛利率偏低，建議縮編或評估關閉。",ok:false,
+  v:"跳過根因就動刀。量大低毛利的原因藏在人效與案件組合裡——先診斷、再開藥方；關店關掉的可能是最有改善槓桿的店。"},
+ {t:"毛利率與案件量幾乎無關、與人效高度相關：人效前 1/3 門市毛利率約 31%，後 1/3 僅約 17%。若 4 家量大低效門市人效升至全網中位數，年毛利估增 1,800 萬。假設：差異來自高值案件占比與排班方式。下一步：拆解兩家對照門市的案件組合，試點按件計酬。",ok:true,
+  v:"對比＋影響＋假設＋下一步，四件套齊全。「量大≠賺錢、人效才是槓桿」正是從人頭計價走向按件計酬的數據依據。"},
+ {t:"全網平均毛利率 24%，符合年度目標，建議維持現行做法。",ok:false,
+  v:"又是平均值的陷阱：24% 的平均底下，是 17% 與 31% 的巨大分歧。「符合平均」是錯過 1,800 萬改善空間最優雅的方式。"},
+ {t:"人效高的門市是因為員工比較努力，建議公開表揚前三名。",ok:false,
+  v:"把結構問題歸因於個人努力。表揚無妨，但看不見流程、案件組合與排班方式這些真正可複製的槓桿——轉型卡關 70% 在組織與機制，不在個人。"},
+];
+let s2Answered=0,s2Pts={q1:0,q2:0,q3:0,q4:0};
+function s2Done(){
+  s2Answered++;
+  if(s2Answered===4){
+    state.score.s2=s2Pts.q1+s2Pts.q2+s2Pts.q3+s2Pts.q4;renderTop();
+    const p=state.score.s2;
+    document.getElementById("s2-result").textContent=`本關得分 ${p}／30——${p>=25?"你的圖與話都能上董事會了。":p>=15?"圖感不錯，洞察記得配齊四件套。":"回頭讀一次框架卡，重點是 So-What。"}`;
+    document.getElementById("s2-after").classList.remove("hidden");
+    document.getElementById("s2-after").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+
+/* --- 圖 A：折線 --- */
+const WEEKS=["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"];
+const A_FC =[82,84,83,85,86,84,85,86,87,88,87,88];         // 預測
+const A_ACT=[81,85,82,86,85,86,84,88,102,105,108,104];     // 實際
+const A_CAP=[88,90,89,91,92,90,91,92,93,94,93,94];         // 承接量
+function chartA(){
+  const W=720,H=380,m={t:26,r:118,b:40,l:48};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const ymin=70,ymax=115;
+  const X=i=>m.l+iw*i/(WEEKS.length-1);
+  const Y=v=>m.t+ih*(1-(v-ymin)/(ymax-ymin));
+  const path=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(" ");
+  let g="";
+  for(let v=70;v<=110;v+=10){
+    g+=`<line x1="${m.l}" y1="${Y(v)}" x2="${W-m.r}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/>
+        <text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${v}</text>`;
+  }
+  let xt="";
+  WEEKS.forEach((w,i)=>{if(i%2===0||i===11)xt+=`<text x="${X(i)}" y="${H-m.b+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${w}</text>`});
+  const promoX=X(8);
+  const ann=`<line x1="${promoX}" y1="${m.t}" x2="${promoX}" y2="${H-m.b}" stroke="var(--baseline)" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="${promoX+6}" y="${m.t+12}" font-size="11" fill="var(--ink-2)" font-weight="600">W9 促銷檔期開始</text>`;
+  const lbl=(a,name,c,dy)=>`<text x="${W-m.r+10}" y="${Y(a[a.length-1])+dy}" font-size="12" font-weight="700" fill="${c}">${name}</text>`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="近12週話務需求與排班承接量折線圖">
+    ${g}${xt}${ann}
+    <path d="${path(A_FC)}"  fill="none" stroke="var(--series-3)" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="${path(A_CAP)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>
+    <path d="${path(A_ACT)}" fill="none" stroke="var(--series-1)" stroke-width="2.5"/>
+    ${lbl(A_ACT,"實際話務","var(--series-1)",4)}
+    ${lbl(A_CAP,"排班承接量","var(--series-2)",-16)}
+    ${lbl(A_FC,"預測話務","var(--series-3)",22)}
+    <line id="a-cross" x1="0" y1="${m.t}" x2="0" y2="${H-m.b}" stroke="var(--ink-3)" stroke-width="1" opacity="0"/>
+    <g id="a-dots" opacity="0">
+      <circle r="4" fill="var(--series-1)" stroke="var(--chart-surface)" stroke-width="2"/>
+      <circle r="4" fill="var(--series-2)" stroke="var(--chart-surface)" stroke-width="2"/>
+      <circle r="4" fill="var(--series-3)" stroke="var(--chart-surface)" stroke-width="2"/>
+    </g>
+    <rect id="a-hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>
+  </svg>`;
+  document.getElementById("chartA-svg").innerHTML=svg;
+  document.getElementById("chartA-table").innerHTML=
+    `<table><tr><th>週</th><th>實際話務</th><th>預測話務</th><th>排班承接量</th></tr>`+
+    WEEKS.map((w,i)=>`<tr><td>${w}</td><td>${A_ACT[i]}</td><td>${A_FC[i]}</td><td>${A_CAP[i]}</td></tr>`).join("")+`</table>`;
+  // hover
+  const box=document.getElementById("chartA"),tt=document.getElementById("chartA-tt");
+  const svgEl=box.querySelector("svg"),hit=svgEl.querySelector("#a-hit"),
+        cross=svgEl.querySelector("#a-cross"),dots=svgEl.querySelector("#a-dots").children;
+  function move(ev){
+    const r=svgEl.getBoundingClientRect();
+    const px=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    const sx=px*W/r.width;
+    let i=Math.round((sx-m.l)/(iw/(WEEKS.length-1)));
+    i=Math.max(0,Math.min(11,i));
+    const x=X(i);
+    cross.setAttribute("x1",x);cross.setAttribute("x2",x);cross.setAttribute("opacity",".5");
+    [[A_ACT,0],[A_CAP,1],[A_FC,2]].forEach(([a,k])=>{dots[k].setAttribute("cx",x);dots[k].setAttribute("cy",Y(a[i]))});
+    svgEl.querySelector("#a-dots").setAttribute("opacity","1");
+    const over=A_ACT[i]>A_CAP[i];
+    tt.innerHTML=`<div class="tt-title">${WEEKS[i]}${i>=8?"（促銷檔期）":""}</div>
+      <div class="row"><span><span class="swatch" style="background:var(--series-1)"></span>實際話務</span><span class="v">${A_ACT[i]} 千通</span></div>
+      <div class="row"><span><span class="swatch" style="background:var(--series-3)"></span>預測話務</span><span class="v">${A_FC[i]} 千通</span></div>
+      <div class="row"><span><span class="swatch" style="background:var(--series-2)"></span>排班承接量</span><span class="v">${A_CAP[i]} 千通</span></div>
+      ${over?`<div style="color:var(--bad);font-weight:700;margin-top:2px">⚠ 需求超出承接量 ${(A_ACT[i]-A_CAP[i])} 千通</div>`:""}`;
+    tt.style.display="block";
+    const bw=box.clientWidth,txp=x*r.width/W;
+    tt.style.left=Math.min(bw-tt.offsetWidth-8,Math.max(8,txp+14))+"px";
+    tt.style.top="52px";
+  }
+  hit.addEventListener("mousemove",move);
+  hit.addEventListener("touchstart",move,{passive:true});
+  hit.addEventListener("touchmove",move,{passive:true});
+  hit.addEventListener("mouseleave",()=>{tt.style.display="none";cross.setAttribute("opacity","0");svgEl.querySelector("#a-dots").setAttribute("opacity","0")});
+}
+
+/* --- 圖 B：散布 --- */
+const STORES=[
+ ["信義",14.2,33,2.8],["台南東",15.1,34,1.8],["中山",13.5,31,3.2],["竹北",13.9,30,2.2],["板橋",12.8,29,7.0],
+ ["三重",7.2,15,8.6],["前鎮",7.8,17,7.9],["西屯",6.9,14,8.2],["中路",8.1,18,7.4],
+ ["中壢",10.2,22,4.5],["新莊",10.8,24,3.9],["鳳山",9.6,21,5.2],["左營",11.4,26,3.4],["北屯",10.1,23,4.8],
+ ["永和",11.9,27,2.9],["新店",9.2,19,5.6],["苓雅",12.2,26,6.3],["豐原",8.9,20,6.1],
+];
+function chartB(){
+  const W=720,H=420,m={t:24,r:26,b:46,l:52};
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const x0=5,x1=17,y0=8,y1=38;
+  const X=v=>m.l+iw*(v-x0)/(x1-x0);
+  const Y=v=>m.t+ih*(1-(v-y0)/(y1-y0));
+  const R=v=>4+Math.sqrt(v)*4.6;
+  let g="";
+  for(let v=10;v<=35;v+=5)g+=`<line x1="${m.l}" y1="${Y(v)}" x2="${W-m.r}" y2="${Y(v)}" stroke="var(--grid)"/>
+    <text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${v}%</text>`;
+  for(let v=6;v<=16;v+=2)g+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${v}</text>`;
+  let dots="";
+  STORES.forEach((s,i)=>{
+    dots+=`<circle class="b-dot" data-i="${i}" cx="${X(s[1]).toFixed(1)}" cy="${Y(s[2]).toFixed(1)}" r="${R(s[3]).toFixed(1)}"
+      fill="var(--series-1)" fill-opacity=".55" stroke="var(--chart-surface)" stroke-width="2" style="cursor:pointer"/>`;
+  });
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="門市人效與毛利率散布圖">
+    ${g}
+    <text x="${m.l+iw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink-2)">人均日處理件數（件／人日）→</text>
+    <text x="14" y="${m.t+ih/2}" font-size="12" fill="var(--ink-2)" transform="rotate(-90 14 ${m.t+ih/2})" text-anchor="middle">毛利率 →</text>
+    <text x="${X(7.4)}" y="${Y(12.2)}" font-size="11.5" font-weight="600" fill="var(--ink-2)">量大低效群</text>
+    <text x="${X(13.6)}" y="${Y(36)}" font-size="11.5" font-weight="600" fill="var(--ink-2)">高效高毛利群</text>
+    ${dots}
+  </svg>`;
+  document.getElementById("chartB-svg").innerHTML=svg;
+  document.getElementById("chartB-table").innerHTML=
+    `<table><tr><th>門市</th><th>人效（件/人日）</th><th>毛利率</th><th>月案件量（千件）</th></tr>`+
+    STORES.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}%</td><td>${s[3]}</td></tr>`).join("")+`</table>`;
+  const box=document.getElementById("chartB"),tt=document.getElementById("chartB-tt");
+  const svgEl=box.querySelector("svg");
+  svgEl.querySelectorAll(".b-dot").forEach(c=>{
+    function show(ev){
+      const s=STORES[+c.dataset.i];
+      tt.innerHTML=`<div class="tt-title">${s[0]}門市</div>
+        <div class="row"><span>人效</span><span class="v">${s[1]} 件/人日</span></div>
+        <div class="row"><span>毛利率</span><span class="v">${s[2]}%</span></div>
+        <div class="row"><span>月案件量</span><span class="v">${s[3]} 千件</span></div>`;
+      tt.style.display="block";
+      const r=svgEl.getBoundingClientRect(),b=box.getBoundingClientRect();
+      const cx=+c.getAttribute("cx")*r.width/720+(r.left-b.left);
+      const cy=+c.getAttribute("cy")*r.height/420+(r.top-b.top);
+      tt.style.left=Math.min(box.clientWidth-tt.offsetWidth-8,Math.max(8,cx+12))+"px";
+      tt.style.top=(cy-10)+"px";
+      c.setAttribute("fill-opacity",".9");
+    }
+    c.addEventListener("mouseenter",show);
+    c.addEventListener("touchstart",show,{passive:true});
+    c.addEventListener("mouseleave",()=>{tt.style.display="none";c.setAttribute("fill-opacity",".55")});
+  });
+}
+
+/* ================= 第三關 ================= */
+const S3Q1=[
+ {t:"話務預測擴大至門市與新委外客戶的排班",d:"模型已驗證、資料已在、主管正在推",good:true,
+  v:"<b class='ok'>該選。</b>價值高（直接降本、綜效外溢）×可行性高（技術與資料整備、主管能主持）。把驗證過的能力複製到第二個場景，是最便宜的成長。"},
+ {t:"申訴逐字稿知識庫 AI 助理",d:"歷史逐字稿完整，客服首答品質痛點明確",good:true,
+  v:"<b class='ok'>該選。</b>「痛點明確、資料存在」是選案的黃金組合：見效快、顧客體驗直接受益，還能沉澱成跨產業可複製的知識資產。"},
+ {t:"HCRM 客服系統立即商品化對外銷售",d:"把內部系統包裝成產品賣給同業",good:false,
+  v:"<b class='no'>先不選。</b>價值高但可行性未到：產品化、資安認證、售後體系都還沒長出來。它是 H3 的下注案——本季該做的是 50 萬內的可行性研究，不是全力投入。"},
+ {t:"全公司資料中台一次到位",d:"先把所有系統資料統一集中再說",good:false,
+  v:"<b class='no'>先不選。</b>五大致命錯誤之「範疇過廣、資源分散」。資料架構要跟著用例長：先統一話務與門市兩案用到的主資料與指標口徑，中台自然長出來。"},
+ {t:"全員 AI 通識培訓計畫",d:"一次讓 2,000 名員工都上完 AI 課",good:false,
+  v:"<b class='no'>先不選。</b>培訓是土壤不是專案；不掛在具體用例上的培訓，六個月後只剩簽到表。正確姿勢：跟著兩個優先專案做「做中學」，先訓種子部隊。"},
+ {t:"官網與品牌形象全面改版",d:"高層很在意公司形象老舊",good:false,
+  v:"<b class='no'>先不選。</b>與四大專案主軸關聯弱——經典的「錯誤的專注」：資源流向個人偏好而非核心價值。放進行銷例行預算即可，不占轉型資源。"},
+];
+const s3q1sel=new Set();
+function s3q1Render(){
+  document.getElementById("s3q1-grid").innerHTML=S3Q1.map((k,i)=>
+    `<button class="kpi" id="p${i}" onclick="s3q1Toggle(${i})">
+      <div class="kt">${esc(k.t)}</div><div class="kd">${esc(k.d)}</div></button>`).join("");
+}
+function s3q1Toggle(i){
+  if(state.s3q1done)return;
+  if(s3q1sel.has(i))s3q1sel.delete(i);
+  else{if(s3q1sel.size>=2)return;s3q1sel.add(i)}
+  document.getElementById("p"+i).classList.toggle("sel",s3q1sel.has(i));
+  document.getElementById("s3q1-submit").disabled=s3q1sel.size!==2;
+  document.getElementById("s3q1-hint").textContent=s3q1sel.size===2?"":"選滿 2 個才能送出";
+}
+function s3q1Submit(){
+  state.s3q1done=true;let pts=0;
+  S3Q1.forEach((k,i)=>{
+    const el=document.getElementById("p"+i);el.disabled=true;el.style.cursor="default";
+    const picked=s3q1sel.has(i);
+    if(picked&&k.good){pts+=5;el.classList.add("correct")}
+    else if(picked&&!k.good){el.classList.add("wrong")}
+    else if(!picked&&k.good){el.classList.add("missed")}
+    el.insertAdjacentHTML("beforeend",`<div class="verdict">${k.v}</div>`);
+  });
+  state.score.s3+=pts;state.s3q1pts=pts;renderTop();
+  document.getElementById("s3q1-submit").style.display="none";
+  document.getElementById("s3q1-hint").style.display="none";
+  document.getElementById("s3q2").classList.remove("hidden");
+  s3q2Render();
+}
+/* --- SPTSi 分類 --- */
+const SPTS=["S 選方向","P 畫路線","T 推行動","Si 看成果"];
+const S3Q2=[
+ {t:"以「預測模型＋班務自動化」為策略主軸，逐步實現智慧排班與差勤優化",a:0,
+  v:"策略主軸＝做什麼、不做什麼的取捨宣言，屬於 S。"},
+ {t:"確立願景：話務可預測、班表風險可預警、人力應用率可優化",a:0,
+  v:"願景與方向的描述屬於 S——它定義了「成功長什麼樣子」，但還沒說怎麼走。"},
+ {t:"Phase 1–2 完成排班流程與資料盤點，Phase 3–5 進入 PoC、小規模上線與報表自動化",a:1,
+  v:"分階段的路徑規劃屬於 P——資源先投在資料盤點，是「把力氣用在最有效的地方」。"},
+ {t:"優先接入整備度最高的話務資料，競業與政策資料排入第二波",a:1,
+  v:"「先做哪個、後做哪個」的排序邏輯屬於 P，依據正是可行性中的資料整備度。"},
+ {t:"效設部與業推部本季完成話務、競業、商品、政策四類資料蒐集",a:2,
+  v:"有部門、有時程、有動詞——這就是 T 的樣子。行動寫不到這個顆粒度，策略就只是願望。"},
+ {t:"資訊處完成資料清整，與業推部進行模型預測值比對校正",a:2,
+  v:"具體到「誰做什麼」的執行事項屬於 T。跨部門的動作要各自點名，不能寫「相關單位」。"},
+ {t:"尖峰時段話務預測準確率達 90% 以上",a:3,
+  v:"可衡量的驗收標準屬於 Si——注意它定義在「尖峰時段」，避免被平均值稀釋。"},
+ {t:"排班作業工時下降 30%、人力應用率提升 5 個百分點",a:3,
+  v:"成果指標屬於 Si，而且直接掛勾財務效益——這正是董事會儀表板上的那兩格。"},
+];
+const s3q2ans=new Array(S3Q2.length).fill(-1);
+function s3q2Render(){
+  document.getElementById("s3q2-items").innerHTML=S3Q2.map((it,i)=>
+    `<div class="cls-item" id="c${i}"><div class="ct">${esc(it.t)}</div>
+      <div class="chiprow">${SPTS.map((s,j)=>`<button class="chip" data-i="${i}" data-j="${j}" onclick="s3q2Pick(${i},${j})">${s}</button>`).join("")}</div>
+    </div>`).join("");
+  document.getElementById("s3q2").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function s3q2Pick(i,j){
+  if(state.s3q2done)return;
+  s3q2ans[i]=j;
+  document.querySelectorAll(`#c${i} .chip`).forEach(c=>c.classList.toggle("sel",+c.dataset.j===j));
+  document.getElementById("s3q2-submit").disabled=s3q2ans.includes(-1);
+  document.getElementById("s3q2-hint").textContent=s3q2ans.includes(-1)?"8 條全部歸位才能送出":"";
+}
+function s3q2Submit(){
+  state.s3q2done=true;let n=0;
+  S3Q2.forEach((it,i)=>{
+    const el=document.getElementById("c"+i);
+    el.querySelectorAll(".chip").forEach(c=>c.disabled=true);
+    const ok=s3q2ans[i]===it.a;if(ok)n++;
+    el.classList.add(ok?"correct":"wrong");
+    el.insertAdjacentHTML("beforeend",`<div class="verdict">${ok?"<b style='color:var(--good-text)'>✓</b>":`<b style='color:var(--bad)'>✗ 正解：${SPTS[it.a]}</b>`}　${it.v}</div>`);
+  });
+  const pts=Math.round(n*1.25);
+  state.score.s3+=pts;state.s3q2pts=pts;renderTop();
+  document.getElementById("s3q2-submit").style.display="none";
+  document.getElementById("s3q2-hint").style.display="none";
+  document.getElementById("s3q3").classList.remove("hidden");
+  mcq("s3q3-opts",S3Q3,ok=>{
+    const pts3=ok?10:0;state.score.s3+=pts3;renderTop();
+    const p=Math.round(state.score.s3);
+    document.getElementById("s3-result").textContent=`本關得分 ${p}／30——${p>=25?"選案、拆解、說話三項全能。":p>=15?"框架抓到了，行動要寫到部門與時程。":"記住順序：先選對案，再拆到可執行，最後一句話說清楚。"}`;
+    document.getElementById("s3-after").classList.remove("hidden");
+    document.getElementById("s3-after").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  document.getElementById("s3q3").scrollIntoView({behavior:"smooth",block:"start"});
+}
+const S3Q3=[
+ {t:"「專案一：話務預測與智慧排班進度報告」",ok:false,
+  v:"主題標題——位置正確、資訊為零。它把「下結論」的工作丟回給聽眾，而董事會最貴的就是時間。"},
+ {t:"「話務模型第一階段如期上線：尖峰預測準確率 91%、排班工時 −32%；建議 Q3 將促銷檔期納入模型並擴大至門市排班」",ok:true,
+  v:"結論＋數字＋下一步，三要素齊全。念完標題，董事會已經聽完報告；接下來的每一頁都只是證據。"},
+ {t:"「AI 賦能・智慧轉型・打造卓越客服新未來」",ok:false,
+  v:"口號不是結論：無數字、無行動、不可反駁——也就無資訊。放在尾牙投影片可以，放在經營會議是災難。"},
+ {t:"「本季話務量、排班工時、接通率、成本與專案時程完整總覽」",ok:false,
+  v:"資料目錄不是主張。「全都講」等於「什麼都沒講」——金字塔原理的第一刀，就是砍掉沒有結論的完整性。"},
+];
+
+/* ================= 第四關：三重地平線 ================= */
+const HORIZ=["H1 既有核心","H2 新興事業","H3 未來機會"];
+const S4=[
+ {t:"承攬話務的預測與智慧排班全面提效",a:0,
+  v:"用 AI 讓現有主力業務降本提效——H1 的教科書案例，賺出來的毛利就是 H2／H3 的糧草。"},
+ {t:"門市承接性評估模型納入展店與人力配置決策",a:0,
+  v:"仍是強化既有門市業務的決策品質，屬於 H1 提效——別因為「用了 AI」就以為是未來事業。"},
+ {t:"客服品質稽核由抽檢改為 AI 全量自動化",a:0,
+  v:"現有流程的自動化改造屬於 H1。判斷標準不是技術新舊，而是「服務的是不是既有核心業務」。"},
+ {t:"客服 AI 化＋按件計酬，試點承接金融與電商的跨產業委外",a:1,
+  v:"把驗證過的客服 AI 能力外溢到新產業、新商業模式（按件計酬）——H2 育成：先試點一兩家標竿客戶，再規模化。"},
+ {t:"客服系統（HCRM）商品化，對外授權銷售",a:2,
+  v:"從服務公司變產品公司，是最遠也最值得下注的一步——H3。正確姿勢是小額可行性研究＋里程碑驗收，不是立刻成立事業部。"},
+ {t:"多模態 AI 客服代理人（語音＋文字＋情緒）實驗室",a:2,
+  v:"技術與市場都未成熟的長期選擇權，屬於 H3——小注多下、敢於停損，用「可推進行動的里程碑指標」驗收，不用當季損益綁架它。"},
+];
+const s4ans=new Array(S4.length).fill(-1);
+function s4Render(){
+  document.getElementById("s4-items").innerHTML=S4.map((it,i)=>
+    `<div class="cls-item" id="h${i}"><div class="ct">${esc(it.t)}</div>
+      <div class="chiprow">${HORIZ.map((h,j)=>`<button class="chip" onclick="s4Pick(${i},${j})" data-j="${j}">${h}</button>`).join("")}</div>
+    </div>`).join("");
+}
+function s4Pick(i,j){
+  if(state.s4done)return;
+  s4ans[i]=j;
+  document.querySelectorAll(`#h${i} .chip`).forEach(c=>c.classList.toggle("sel",+c.dataset.j===j));
+  document.getElementById("s4-submit").disabled=s4ans.includes(-1);
+  document.getElementById("s4-hint").textContent=s4ans.includes(-1)?"6 個題目全部歸位才能送出":"";
+}
+function s4Submit(){
+  state.s4done=true;let n=0;
+  S4.forEach((it,i)=>{
+    const el=document.getElementById("h"+i);
+    el.querySelectorAll(".chip").forEach(c=>c.disabled=true);
+    const ok=s4ans[i]===it.a;if(ok)n++;
+    el.classList.add(ok?"correct":"wrong");
+    el.insertAdjacentHTML("beforeend",`<div class="verdict">${ok?"<b style='color:var(--good-text)'>✓</b>":`<b style='color:var(--bad)'>✗ 正解：${HORIZ[it.a]}</b>`}　${it.v}</div>`);
+  });
+  const pts=Math.round(n*2.5);
+  state.score.s4=pts;renderTop();
+  document.getElementById("s4-result").textContent=`本關得分 ${pts}／15——${pts>=13?"H1 守得住、H3 敢下注，這是經營者的視野。":pts>=8?"大方向有了，記住判準：服務的是既有業務還是新事業。":"重讀一次框架卡：技術新舊不是判準，事業歸屬才是。"}`;
+  document.getElementById("s4-after").classList.remove("hidden");
+  document.getElementById("s4-submit").style.display="none";
+  document.getElementById("s4-hint").style.display="none";
+  document.getElementById("s4-after").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= 結業 ================= */
+function finish(){
+  go("final");
+  const t=total();
+  document.getElementById("f-score").textContent=t;
+  let rank,comment;
+  if(t>=85){rank="轉型合夥人";comment="指標會說話、圖表有洞察、建議能落地、布局看得遠——這份報告可以直接走進董事會。帶著四張討論卡，去帶你的團隊走一遍吧。"}
+  else if(t>=70){rank="專案總監";comment="你已經能獨立操盤一個轉型專案的彙報。差距多在細節：口徑、量化影響、行動的顆粒度。複盤講評後再挑戰一次合夥人。"}
+  else if(t>=50){rank="資深顧問";comment="框架都認得，落地還不穩。建議重點複盤：虛榮 vs 行動指標、So-What 四件套、SPTSi 的 T 要寫到部門與時程。"}
+  else{rank="轉型見習生";comment="沒關係——四分之三的企業轉型都不如預期，正因為這些基本功稀缺。把八張方法卡讀一遍，重玩一次，進步會很明顯。"}
+  document.getElementById("f-rank").textContent=rank;
+  document.getElementById("f-comment").textContent=comment;
+  const names={s1:"一・指標設計",s2:"二・圖表洞察",s3:"三・改善建議",s4:"四・成長布局"};
+  document.getElementById("f-meters").innerHTML=Object.keys(MAX).map(k=>{
+    const v=Math.round(state.score[k]);
+    return `<div class="meter"><div class="mlabel"><span>${names[k]}</span><span>${v}／${MAX[k]}</span></div>
+      <div class="track"><div class="fill" style="width:0" data-w="${v/MAX[k]*100}"></div></div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#f-meters .fill").forEach(f=>f.style.width=f.dataset.w+"%");
+  }));
+}
+
+/* ================= 啟動 ================= */
+s1Render();
+mcq("s2q1-opts",S2Q1,ok=>{s2Pts.q1=ok?5:0;s2Done()});
+mcq("s2q2-opts",S2Q2,ok=>{s2Pts.q2=ok?5:0;s2Done()});
+mcq("s2q3-opts",S2Q3,ok=>{s2Pts.q3=ok?10:0;s2Done()});
+mcq("s2q4-opts",S2Q4,ok=>{s2Pts.q4=ok?10:0;s2Done()});
+chartA();chartB();
+s3q1Render();
+s4Render();
+renderTop();
+</script>
