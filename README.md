@@ -72,8 +72,16 @@
 
 ## 使用方式
 
-- 直接以瀏覽器開啟 `index.html` 或 `transformation.html`(單檔、無外部資源、離線可用)。
+- **線上版(GitHub Pages)**:
+  - 模組一:https://supingsue.github.io/business/
+  - 模組二:https://supingsue.github.io/business/transformation.html
+- 或直接以瀏覽器開啟 `index.html` / `transformation.html`(單檔、無外部資源、離線可用)。
 - 建議順序:模組一練報表基本功 → 模組二練轉型策略與課堂討論。
+
+## 自動部署
+
+推送到預設分支或開發分支時,GitHub Actions(`.github/workflows/deploy-pages.yml`)
+會自動將整個 repo 以靜態網站形式部署到 GitHub Pages;也可在 Actions 頁面手動觸發(workflow_dispatch)。
 
 ## 技術說明
 
