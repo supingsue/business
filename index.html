@@ -1,0 +1,977 @@
+<title>數據駕馭室:高階主管報表實戰</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* ============================================================
+   數據駕馭室 — Boardroom Ready
+   識別:中文顧問報告 — 明體標題 × 黑體內文,墨藍紙面與簡報藍
+   ============================================================ */
+:root{
+  --paper:#f3f5f8;            /* 冷調紙面(偏藍灰) */
+  --card:#ffffff;
+  --chart-surface:#fcfcfb;
+  --ink:#16202e;
+  --ink-2:#4c586a;
+  --ink-3:#8a93a2;
+  --hairline:#dfe3ea;
+  --accent:#2a78d6;
+  --accent-deep:#1c5cab;
+  --accent-wash:rgba(42,120,214,.08);
+  --brass:#a07c2e;            /* 合夥人徽章,僅結業頁使用 */
+  --good:#0ca30c;
+  --good-text:#006300;
+  --bad:#d03b3b;
+  --grid:#e1e0d9;
+  --baseline:#c3c2b7;
+  --series-1:#2a78d6;
+  --series-2:#1baf7a;
+  --series-3:#eda100;
+  --meter-track:#cde2fb;
+  --shadow:0 1px 2px rgba(22,32,46,.05),0 8px 28px rgba(22,32,46,.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d1119;
+    --card:#161c28;
+    --chart-surface:#1a1a19;
+    --ink:#f2f4f8;
+    --ink-2:#aeb6c4;
+    --ink-3:#7d8594;
+    --hairline:#2a3140;
+    --accent:#3987e5;
+    --accent-deep:#6da7ec;
+    --accent-wash:rgba(57,135,229,.14);
+    --brass:#c9a24d;
+    --good:#0ca30c;
+    --good-text:#0ca30c;
+    --bad:#e66767;
+    --grid:#2c2c2a;
+    --baseline:#383835;
+    --series-1:#3987e5;
+    --series-2:#199e70;
+    --series-3:#c98500;
+    --meter-track:#184f95;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#f3f5f8; --card:#ffffff; --chart-surface:#fcfcfb;
+  --ink:#16202e; --ink-2:#4c586a; --ink-3:#8a93a2; --hairline:#dfe3ea;
+  --accent:#2a78d6; --accent-deep:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+  --brass:#a07c2e; --good:#0ca30c; --good-text:#006300; --bad:#d03b3b;
+  --grid:#e1e0d9; --baseline:#c3c2b7;
+  --series-1:#2a78d6; --series-2:#1baf7a; --series-3:#eda100;
+  --meter-track:#cde2fb;
+  --shadow:0 1px 2px rgba(22,32,46,.05),0 8px 28px rgba(22,32,46,.08);
+}
+:root[data-theme="dark"]{
+  --paper:#0d1119; --card:#161c28; --chart-surface:#1a1a19;
+  --ink:#f2f4f8; --ink-2:#aeb6c4; --ink-3:#7d8594; --hairline:#2a3140;
+  --accent:#3987e5; --accent-deep:#6da7ec; --accent-wash:rgba(57,135,229,.14);
+  --brass:#c9a24d; --good:#0ca30c; --good-text:#0ca30c; --bad:#e66767;
+  --grid:#2c2c2a; --baseline:#383835;
+  --series-1:#3987e5; --series-2:#199e70; --series-3:#c98500;
+  --meter-track:#184f95;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  font-weight:700; line-height:1.35; text-wrap:balance; margin:0;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 96px}
+.eyebrow{
+  font-size:12px;letter-spacing:.22em;color:var(--accent);
+  text-transform:uppercase;font-weight:600;
+}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--ink-3);font-weight:500}
+
+/* ---- 頂欄與進度 ---- */
+header.top{
+  position:sticky;top:0;z-index:50;background:var(--paper);
+  border-bottom:1px solid var(--hairline);
+  padding:14px 20px;display:flex;align-items:center;gap:16px;
+}
+.top .mark{
+  width:34px;height:34px;border-radius:8px;background:var(--accent);
+  color:#fff;display:grid;place-items:center;flex:none;
+  font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;
+}
+.top .titles{min-width:0}
+.top .titles b{font-size:15px;display:block;line-height:1.3}
+.top .titles span{font-size:12px;color:var(--ink-3);display:block}
+.steps{margin-left:auto;display:flex;gap:6px;align-items:center}
+.step{
+  display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  font-size:13px;color:var(--ink-3);border:1px solid transparent;white-space:nowrap;
+}
+.step .n{
+  width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink-3);
+  display:grid;place-items:center;font-size:11px;font-weight:600;flex:none;
+}
+.step.now{color:var(--accent-deep);background:var(--accent-wash);border-color:transparent}
+.step.now .n{border-color:var(--accent);color:var(--accent);background:transparent}
+.step.done{color:var(--ink-2)}
+.step.done .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.scorepill{
+  font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;
+  color:var(--ink-2);border:1px solid var(--hairline);border-radius:999px;padding:5px 12px;
+}
+@media (max-width:760px){ .step em{display:none} .step{padding:5px 8px} }
+.step em{font-style:normal}
+
+/* ---- 卡片與版面 ---- */
+.card{
+  background:var(--card);border:1px solid var(--hairline);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px 32px;margin-top:24px;
+}
+@media (max-width:600px){ .card{padding:20px 18px} }
+.screen{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  .screen{animation:none}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* ---- 情境簡報(備忘錄樣式) ---- */
+.memo{
+  border-left:3px solid var(--accent);background:var(--accent-wash);
+  border-radius:0 8px 8px 0;padding:16px 20px;margin:18px 0 6px;
+  font-size:15px;color:var(--ink-2);
+}
+.memo b{color:var(--ink)}
+
+/* ---- 按鈕 ---- */
+.btn{
+  appearance:none;border:0;cursor:pointer;border-radius:8px;
+  font:600 15px/1 "Noto Sans TC","PingFang TC",system-ui,sans-serif;
+  padding:14px 26px;background:var(--accent);color:#fff;
+  transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{background:var(--accent-deep);transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--accent-deep);border:1px solid var(--hairline)}
+.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- 第一關:指標卡 ---- */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:18px}
+.metric{
+  text-align:left;background:var(--card);border:1.5px solid var(--hairline);
+  border-radius:10px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;
+  transition:border-color .12s, background .12s;position:relative;
+}
+.metric:hover{border-color:var(--accent)}
+.metric.on{border-color:var(--accent);background:var(--accent-wash)}
+.metric b{display:block;font-size:15px;margin-bottom:2px}
+.metric small{color:var(--ink-3);font-size:13px;line-height:1.5;display:block}
+.metric .tick{
+  position:absolute;top:10px;right:12px;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--hairline);display:grid;place-items:center;
+  font-size:12px;color:#fff;
+}
+.metric.on .tick{background:var(--accent);border-color:var(--accent)}
+.metric:disabled{cursor:default}
+.metric .badge{
+  display:inline-block;margin-top:8px;font-size:12px;font-weight:600;
+  border-radius:5px;padding:2px 8px;
+}
+.badge.core{background:var(--accent-wash);color:var(--accent-deep)}
+.badge.aux{background:rgba(160,124,46,.12);color:var(--brass)}
+.badge.vanity{background:rgba(208,59,59,.1);color:var(--bad)}
+.pickbar{
+  display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap;
+}
+.pickbar .count{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:14px}
+
+/* ---- 選項題 ---- */
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{
+  text-align:left;background:var(--card);border:1.5px solid var(--hairline);
+  border-radius:10px;padding:15px 18px;cursor:pointer;font:inherit;color:inherit;
+  display:flex;gap:14px;align-items:flex-start;transition:border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .key{
+  flex:none;width:26px;height:26px;border-radius:6px;border:1.5px solid var(--hairline);
+  display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink-3);margin-top:2px;
+}
+.opt .otext{font-size:15px;line-height:1.65}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:rgba(12,163,12,.07)}
+.opt.right .key{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{border-color:var(--bad);background:rgba(208,59,59,.06)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.opt.on{border-color:var(--accent);background:var(--accent-wash)}
+.opt.on .key{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt .verdict{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+
+/* ---- 顧問講評 ---- */
+.coach{
+  margin-top:20px;border:1px solid var(--hairline);border-radius:10px;overflow:hidden;
+  animation:rise .4s ease both;
+}
+.coach .head{
+  display:flex;align-items:center;gap:10px;padding:12px 18px;
+  background:var(--accent-wash);font-weight:700;font-size:14px;color:var(--accent-deep);
+}
+.coach .head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.coach .body{padding:16px 20px;font-size:15px;color:var(--ink-2)}
+.coach .body b{color:var(--ink)}
+.coach .framework{
+  margin-top:12px;padding:12px 16px;border-left:3px solid var(--brass);
+  background:rgba(160,124,46,.07);border-radius:0 8px 8px 0;font-size:14px;
+}
+.coach .framework b{color:var(--brass)}
+.score-note{font-size:14px;font-weight:700;margin-top:14px}
+.score-note.good{color:var(--good-text)}
+.score-note.bad{color:var(--bad)}
+
+/* ---- 圖表 ---- */
+.chart-card{
+  background:var(--chart-surface);border:1px solid var(--hairline);border-radius:10px;
+  padding:20px 20px 12px;margin-top:18px;position:relative;
+}
+.chart-card h3{font-family:inherit;font-size:15px;font-weight:700;margin:0 0 2px}
+.chart-card .sub{font-size:13px;color:var(--ink-3);margin:0 0 10px}
+.chart-card svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2)}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tip{
+  position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--hairline);
+  border-radius:8px;box-shadow:var(--shadow);padding:9px 12px;font-size:13px;z-index:5;
+  display:none;min-width:140px;
+}
+.tip .t-title{font-weight:600;color:var(--ink-3);font-size:12px;margin-bottom:4px}
+.tip .row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .row .lk{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.tip .row i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.tip .row b{font-variant-numeric:tabular-nums;color:var(--ink)}
+details.tbl{margin:6px 0 8px}
+details.tbl summary{font-size:13px;color:var(--ink-3);cursor:pointer}
+details.tbl table{border-collapse:collapse;margin-top:8px;font-size:13px;width:100%}
+details.tbl th,details.tbl td{
+  border-bottom:1px solid var(--hairline);padding:6px 10px;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+details.tbl th:first-child,details.tbl td:first-child{text-align:left}
+details.tbl th{color:var(--ink-3);font-weight:600}
+
+/* ---- 結業頁 ---- */
+.final-hero{text-align:center;padding:12px 0 4px}
+.final-hero .rank{
+  display:inline-block;border:1.5px solid var(--brass);color:var(--brass);
+  border-radius:999px;padding:6px 20px;font-size:14px;font-weight:700;letter-spacing:.12em;
+}
+.final-hero .big{
+  font-size:64px;font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;
+  line-height:1.1;margin:18px 0 2px;
+}
+.final-hero .big small{font-size:22px;color:var(--ink-3);font-weight:400}
+.meters{display:grid;gap:14px;margin-top:22px}
+.meter{display:grid;grid-template-columns:150px 1fr 64px;gap:14px;align-items:center;font-size:14px}
+.meter .track{height:10px;border-radius:5px;background:var(--meter-track);overflow:hidden}
+.meter .fill{height:100%;border-radius:5px;background:var(--accent);transition:width .8s ease}
+.meter .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+@media (max-width:520px){ .meter{grid-template-columns:110px 1fr 58px} }
+.takeaways{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.tk{border:1px solid var(--hairline);border-radius:10px;padding:14px 16px}
+.tk b{display:block;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+.tk p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+
+/* ---- 模範簡報頁 ---- */
+.slide{
+  border:1px solid var(--hairline);border-radius:10px;background:var(--card);
+  padding:26px 30px;margin-top:16px;box-shadow:var(--shadow);
+}
+.slide .s-eyebrow{font-size:11px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:8px}
+.slide h3{font-size:19px;line-height:1.5;margin-bottom:16px}
+.slide .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.slide .kpi{border:1px solid var(--hairline);border-radius:8px;padding:12px 14px}
+.slide .kpi label{font-size:12px;color:var(--ink-3);display:block}
+.slide .kpi .v{font-size:22px;font-weight:600}
+.slide .kpi .d{font-size:12.5px;font-weight:600}
+.slide .kpi .d.up{color:var(--good-text)}
+.slide .kpi .d.down{color:var(--bad)}
+.slide ol{margin:0;padding-left:22px;font-size:14.5px;color:var(--ink-2)}
+.slide ol li{margin-bottom:8px}
+.slide ol b{color:var(--ink)}
+.slide .foot{margin-top:14px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--hairline);padding-top:10px}
+
+/* ---- 首頁 ---- */
+.hero{padding:56px 0 8px;text-align:left}
+.hero h1{font-size:clamp(30px,5.5vw,44px);margin:14px 0 14px}
+.hero p.lede{font-size:17px;color:var(--ink-2);max-width:38em;margin:0 0 8px}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}
+.agenda .a{
+  border:1px solid var(--hairline);border-radius:10px;padding:18px 20px;background:var(--card);
+}
+.agenda .a .no{
+  font-family:"Noto Serif TC",serif;font-size:26px;color:var(--accent);font-weight:700;
+}
+.agenda .a b{display:block;font-size:15px;margin:6px 0 4px}
+.agenda .a p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.q-label{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.08em;margin-bottom:6px}
+h2.q{font-size:21px;margin:2px 0 4px}
+.q-context{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.footer-note{margin-top:40px;text-align:center;font-size:12.5px;color:var(--ink-3)}
+</style>
+
+<header class="top">
+  <div class="mark">析</div>
+  <div class="titles">
+    <b>數據駕馭室 <span class="kicker" style="letter-spacing:.1em">BOARDROOM READY</span></b>
+    <span>EMBA 商業數據分析實戰模擬</span>
+  </div>
+  <nav class="steps" id="steps" aria-label="關卡進度"></nav>
+  <div class="scorepill" id="scorepill">0 / 100</div>
+</header>
+
+<main class="wrap"><div id="app"></div></main>
+
+<script>
+"use strict";
+/* =====================================================================
+   遊戲資料
+===================================================================== */
+const S = {
+  screen:"intro",
+  l1:0, l2:0, l3:0,
+  l2q:0, l3q:0,
+  picks:new Set()
+};
+const LMAX = {1:30, 2:40, 3:30};
+
+/* ---- 第一關:12 個候選指標,挑 5 個 ---- */
+const METRICS = [
+  {id:"sssg", name:"同店銷售成長率(SSSG)", desc:"排除新開店影響後,既有門市的營收年成長", pts:6, tag:"core",
+   why:"核心指標。剔除展店灌水,回答「生意本身有沒有變好」——零售業 CEO 的第一個問題。"},
+  {id:"margin", name:"毛利率(%)", desc:"營收扣除原物料與直接成本後的比率", pts:6, tag:"core",
+   why:"核心指標。成長要「有品質」:營收上升但毛利率下滑,代表是用折扣買來的成長。"},
+  {id:"repeat", name:"會員 90 天回購率", desc:"新會員在 90 天內再次消費的比例", pts:6, tag:"core",
+   why:"核心指標,且是「領先指標」——回購率先動,三個月後營收才動。主管能提前介入。"},
+  {id:"ticket", name:"客單價趨勢", desc:"平均每筆交易金額,逐月追蹤", pts:6, tag:"core",
+   why:"核心指標。營收 = 來客 × 客單價,這是可拆解、可行動的槓桿之一。"},
+  {id:"labor", name:"門市人效(每人時營收)", desc:"每一投入工時創造的營收", pts:6, tag:"core",
+   why:"核心指標。連鎖業最大成本是人力,人效直接連動獲利與展店決策。"},
+  {id:"newmix", name:"新品營收占比", desc:"上市 6 個月內商品佔總營收比例", pts:4, tag:"aux",
+   why:"輔助指標。能反映創新動能,但單獨看無法行動,適合放第二層下鑽頁。"},
+  {id:"rev", name:"累計總營收(絕對值)", desc:"本季所有門市營收加總", pts:2, tag:"aux",
+   why:"輔助指標。CEO 當然要看,但絕對值會被展店灌水——放在版面上要配成長率與拆解。"},
+  {id:"members", name:"累計會員註冊總數", desc:"開業以來所有註冊過的會員數", pts:0, tag:"vanity",
+   why:"虛榮指標。累計數只會漲不會跌,永遠「創新高」,對決策零資訊量。要看活躍或回購。"},
+  {id:"likes", name:"粉絲專頁按讚數", desc:"社群帳號累計追蹤與按讚", pts:0, tag:"vanity",
+   why:"虛榮指標。與營收的因果鏈太長,無法回答任何「所以呢?」。"},
+  {id:"downloads", name:"App 累計下載次數", desc:"品牌 App 歷史下載總量", pts:0, tag:"vanity",
+   why:"虛榮指標。下載不等於使用,使用不等於消費。要看的是 App 訂單占比或留存。"},
+  {id:"campaigns", name:"本季促銷活動場次", desc:"行銷部門執行的活動數量", pts:0, tag:"vanity",
+   why:"投入指標,不是產出指標。「做了很多事」不是成果,主管要看活動帶來的增量營收。"},
+  {id:"beans", name:"咖啡豆採購總量", desc:"本季向供應商採購的原豆公斤數", pts:0, tag:"vanity",
+   why:"投入指標。屬於供應鏈操作層數據,不屬於 CEO 儀表板。"}
+];
+const TAGNAME = {core:"核心指標", aux:"輔助指標", vanity:"虛榮/投入指標"};
+
+/* ---- 第二關:選圖 × 2 + 洞察 × 2 ---- */
+const L2Q = [
+  {
+    type:"choice",
+    label:"第二關.1|選對圖表",
+    q:"你要向 CEO 呈現:「北、中、南三區營收,過去六季的走勢比較」。哪種圖最適合?",
+    opts:[
+      {t:"多序列折線圖 — 三條線、同一座標軸、期末直接標示區域名稱", ok:true,
+       v:"正確。「趨勢 × 多序列比較」就是折線圖的主場;線的斜率讓分歧一眼可見。"},
+      {t:"圓餅圖 — 每季一個圓餅,六個並排看占比變化", ok:false,
+       v:"圓餅只能表達單一時點的占比,六個並排要讀者自己在腦中連線,趨勢完全消失。"},
+      {t:"雙軸組合圖 — 左軸放營收柱狀、右軸放成長率折線", ok:false,
+       v:"雙軸是顧問業的紅牌:兩個刻度怎麼對齊是任意的,等於替讀者「製造」出一個相關性。分成兩張圖。"},
+      {t:"3D 立體柱狀圖 — 立體效果比較吸睛,主管才有感覺", ok:false,
+       v:"3D 透視會讓後排柱體被低估,「有感覺」不等於「被誤導」。專業報告禁用 3D。"}
+    ],
+    coach:"選圖的順序是:先想讀者要完成的「任務」(比較?趨勢?組成?),再選圖形;顏色永遠最後決定。趨勢比較=折線;單點組成=堆疊條;量值排名=橫條。",
+    fw:"<b>一軸原則</b>:永遠不用雙 Y 軸。兩個量綱不同的指標,分兩張圖、或同基期指數化(t0=100)後放同一軸。"
+  },
+  {
+    type:"choice",
+    label:"第二關.2|選對圖表",
+    q:"CEO 問:「營收比去年多了 2.1 億,是怎麼來的?」你要拆解成:客單價貢獻 +3.2 億、來客數 −1.8 億、新開店 +1.1 億、關店 −0.4 億。哪種圖最適合?",
+    opts:[
+      {t:"瀑布圖(Bridge)— 從去年營收出發,逐項加減,落到今年營收", ok:true,
+       v:"正確。瀑布圖就是為「期初 → 因素拆解 → 期末」而生,McKinsey 簡報出現頻率最高的圖之一。"},
+      {t:"圓餅圖 — 四個因素各佔一塊", ok:false,
+       v:"組成裡有負值(來客 −1.8 億),圓餅無法表達負數;而且圓餅表達的是占比,不是變化量。"},
+      {t:"雷達圖 — 四個維度各拉一軸", ok:false,
+       v:"雷達圖用於多維度「評分」比較(如供應商評鑑),不是量值的加減拆解。"},
+      {t:"兩張數據表並列 — 資訊最完整,讓主管自己比對", ok:false,
+       v:"資訊都在,但要主管自己心算加減——報表的價值就是替讀者把運算做完。"}
+    ],
+    coach:"主管最常問的三個問題:What(發生什麼)、Why(為什麼)、So what(所以要做什麼)。瀑布圖是回答 Why 的標準武器:把一個總變化拆成互斥且窮盡的因素。",
+    fw:"<b>MECE 原則</b>:拆解因素要「彼此獨立、整體窮盡」——四個因素相加必須剛好等於總變化,不重疊、不遺漏。"
+  },
+  {
+    type:"insight",
+    label:"第二關.3|從圖中找洞察",
+    q:"下面是你做好的三區營收趨勢圖。向 CEO 報告時,哪一句話最有價值?",
+    chart:"line",
+    opts:[
+      {t:"「北區 2025 Q2 營收為 4.12 億,較上一季減少 4.4%。」", ok:false,
+       v:"這是「描述」不是「洞察」——只是把圖上已有的數字唸出來,CEO 自己看得到。"},
+      {t:"「三區合計營收大致持平,整體營運穩定。」", ok:false,
+       v:"用平均掩蓋分歧是分析的大忌:合計持平的背後,是北區惡化被中南區成長抵銷,這正是最該被看見的事。"},
+      {t:"「北區已連三季下滑且跌幅擴大;若趨勢延續,將抵銷中南區成長、使全年轉為負成長。初步研判與競品在北區的展店高度重疊,建議下鑽門市層級數據驗證。」", ok:true,
+       v:"正確。這句話有洞察的三要素:對比(北 vs 中南)、影響(全年轉負)、可驗證的假設與下一步(下鑽門市數據)。"},
+      {t:"「南區成長最快,建議把北區的行銷預算移到南區。」", ok:false,
+       v:"跳過了根因就開藥方。北區下滑的原因還沒驗證,直接抽資源可能加速惡化——行動要建立在被驗證的原因上。"}
+    ],
+    coach:"洞察 = 數字 + 對比 + 影響 + 下一步。檢驗方法是「So-What 測試」:每寫一句話就自問「所以呢?」,直到答不下去為止——答不下去的那一層,才是給主管看的那一層。",
+    fw:"<b>So-What 測試</b>:描述(北區下滑)→ 所以呢?(會拖累全年)→ 所以呢?(要先驗證是否為競品影響,再決定對策)。"
+  },
+  {
+    type:"insight",
+    label:"第二關.4|從圖中找洞察",
+    q:"你把 20 家門市攤在「客單價 × 日均來客」的散布圖上(每點一家門市,可移到點上查看)。哪一句是最有價值的發現?",
+    chart:"scatter",
+    opts:[
+      {t:"「全體門市平均客單價為 163 元,日均來客 468 人。」", ok:false,
+       v:"平均值把 20 家門市壓成一個點,正好抹掉了散布圖要你看的「分群」。"},
+      {t:"「左上角有一群商圈店:來客是全體平均的近兩倍,客單價卻墊底。人流已經在店裡,提升加購與組合銷售是成本最低的成長槓桿——客單價每提高 15 元,年營收估增約 3,000 萬。」", ok:true,
+       v:"正確。找到分群 → 指出反差(高流量 × 低客單)→ 換算成金額影響。把洞察翻譯成「錢」,主管才有感。"},
+      {t:"「來客數與客單價之間沒有明顯的線性相關,本圖無法提供結論。」", ok:false,
+       v:"散布圖的價值不只有「相關性」,分群與離群點往往才是金礦。「沒有相關」不代表「沒有洞察」。"},
+      {t:"「右下角幾家店來客太少,建議直接關閉。」", ok:false,
+       v:"低來客門市可能是高客單的社區熟客店(圖上正是如此),獲利結構完全不同。關店是重大決策,不能只看一張圖的一個象限。"}
+    ],
+    coach:"看散布圖的順序:先找「群」、再找「離群」、最後才看相關性。找到反差後,務必換算成財務影響——「3,000 萬」永遠比「顯著提升」有說服力。",
+    fw:"<b>量化影響</b>:每個洞察配一個數字(金額、百分點、家數)。主管的注意力跟著金額走。"
+  }
+];
+
+/* ---- 第三關:建議 × 3 ---- */
+const L3Q = [
+  {
+    label:"第三關.1|行動標題",
+    q:"這一頁要放進董事會簡報。同一頁內容,你會下哪個標題?",
+    opts:[
+      {t:"「第二季營運數據報告」", ok:false,
+       v:"這是「目錄式標題」,只說了這頁是什麼,沒說這頁想講什麼。"},
+      {t:"「各區域營收分析」", ok:false,
+       v:"仍是描述性標題。讀者看完標題後對內容的預期是零。"},
+      {t:"「北區客流流失致成長趨緩,建議 90 天內啟動會員挽回與尖峰體驗改善」", ok:true,
+       v:"正確。行動標題(Action Title)= 結論 + 建議方向。就算主管只讀每頁標題,也能接收完整故事線。"},
+      {t:"「我們做了很多努力,但仍面臨一些挑戰」", ok:false,
+       v:"情緒有了,資訊是零。專業報告的標題不抒情,只傳遞結論。"}
+    ],
+    coach:"顧問簡報的鐵律:把每頁標題連起來讀,就是完整的故事(Storyline)。這叫「金字塔原理」——結論先行,證據在下,主管沒時間陪你鋪陳。",
+    fw:"<b>金字塔原理</b>:先講答案,再講理由,最後才是數據。順序與你「做分析」的順序剛好相反。"
+  },
+  {
+    label:"第三關.2|優先順序",
+    multi:2,
+    q:"針對北區下滑,團隊腦力激盪出四個方案。資源有限,董事會只會核准兩個——用「影響力 × 投入成本」矩陣,選出你優先推薦的兩個。",
+    opts:[
+      {t:"針對北區 90 天內流失的會員,發送限時回購券並搭配新品體驗", ok:true,
+       v:"高影響 × 低投入的 Quick Win:直接對準已驗證的病灶(回購率下滑),兩週可上線、一季內可驗證。"},
+      {t:"全面重新裝修全台 45 家門市,提升品牌質感", ok:false,
+       v:"高投入、回收期以「年」計,且病灶在北區客流,不在全台裝潢。資源錯配的典型。"},
+      {t:"調整北區尖峰時段人力排班,將等待時間壓到 5 分鐘內", ok:true,
+       v:"中高影響 × 低投入:等待時間是客流流失的常見根因,排班調整幾乎零成本、下週就能試行。"},
+      {t:"汰換全公司 POS 系統,導入最新技術架構", ok:false,
+       v:"低影響 × 高投入:與北區客流問題無因果關係。「順便把系統換了」是預算殺手。"}
+    ],
+    coach:"建議永遠要排序。2×2 矩陣(影響力 × 投入)是最快的排序語言:先收割右上角的 Quick Win,用早期戰果替長期方案換取信任與預算。",
+    fw:"<b>影響力 × 投入矩陣</b>:高影響低投入=立即做;高影響高投入=立項評估;低影響低投入=順手做;低影響高投入=直接砍。"
+  },
+  {
+    label:"第三關.3|把建議寫到可以執行",
+    q:"你決定主推「流失會員回購方案」。呈給 CEO 的建議,哪一句寫法合格?",
+    opts:[
+      {t:"「持續努力提升顧客滿意度與회購意願。」", ok:false,
+       v:"沒有負責人、沒有期限、沒有目標值——這句話無法被執行,也無法被檢驗。"},
+      {t:"「加強北區行銷力道。」", ok:false,
+       v:"「加強」是多少?誰來做?何時見效?模糊的建議等於把工作丟回給主管。"},
+      {t:"「由營運長主責,8 月底前針對北區 12 家門市推出流失會員回購方案;目標:90 天回購率自 22% 回升至 28%,預估貢獻季營收 1,800 萬,9 月第一週向經營會議回報前測結果。」", ok:true,
+       v:"正確。負責人(營運長)、期限(8 月底)、範圍(北區 12 家)、目標值(22%→28%)、財務影響(1,800 萬)、檢核點(9 月回報)——六個要素齊備。"},
+      {t:"「研究是否可能考慮優化會員經營的相關做法。」", ok:false,
+       v:"「研究、可能、考慮、相關」四個緩衝詞疊在一起,這句話承諾了零行動。"}
+    ],
+    coach:"建議的品質檢查表:誰(Owner)、做什麼(Action)、何時(Deadline)、目標值(Target)、值多少錢(Impact)、何時回報(Checkpoint)。缺一項,就多一分被打回票的機率。",
+    fw:"<b>SMART 建議</b>:Specific 具體、Measurable 可衡量、Assignable 有負責人、Realistic 務實、Time-bound 有期限。"
+  }
+];
+
+/* ---- 圖表資料 ---- */
+const QTRS = ["24Q1","24Q2","24Q3","24Q4","25Q1","25Q2"];
+const LINE = [
+  {name:"北區", color:"var(--series-1)", vals:[452,461,458,447,431,412]},
+  {name:"中區", color:"var(--series-2)", vals:[318,320,322,325,327,329]},
+  {name:"南區", color:"var(--series-3)", vals:[296,305,313,322,332,343]}
+];
+const STORES = [
+  ["信義旗艦",128,880],["站前門市",132,845],["西門町",138,790],["板橋車站",125,905],
+  ["公館商圈",142,760],["中壢SOGO",146,715],
+  ["天母店",208,315],["大直店",214,290],["民生社區",202,335],["古亭店",188,360],
+  ["竹北店",178,420],["台中公益",172,455],["台中西屯",166,470],["草悟道",182,405],
+  ["台南安平",158,505],["台南東區",164,480],["高雄美術館",192,345],["高雄巨蛋",170,450],
+  ["嘉義中山",152,430],["屏東勝利",148,395]
+];
+
+/* =====================================================================
+   共用工具
+===================================================================== */
+const app = document.getElementById("app");
+function el(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content; }
+function total(){ return S.l1+S.l2+S.l3; }
+function setHeader(){
+  const names=[["1","指標設計"],["2","圖表洞察"],["3","改善建議"]];
+  const cur = S.screen==="l1"?1:S.screen==="l2"?2:S.screen==="l3"?3:S.screen==="result"?4:0;
+  document.getElementById("steps").innerHTML = names.map((n,i)=>{
+    const k=i+1;
+    const cls = k<cur ? "step done" : k===cur ? "step now" : "step";
+    const mark = k<cur ? "✓" : n[0];
+    return `<span class="${cls}"><span class="n">${mark}</span><em>${n[1]}</em></span>`;
+  }).join("");
+  document.getElementById("scorepill").textContent = `${total()} / 100`;
+}
+function show(node){
+  app.replaceChildren(node);
+  setHeader();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* =====================================================================
+   SVG 圖表
+===================================================================== */
+function fmt(n){ return n.toLocaleString("zh-TW"); }
+
+function buildLineChart(){
+  const W=680,H=360, L=52,R=86,T=18,B=42;
+  const pw=W-L-R, ph=H-T-B;
+  const ymin=260, ymax=480;
+  const x=i=> L + pw*i/(QTRS.length-1);
+  const y=v=> T + ph*(1-(v-ymin)/(ymax-ymin));
+  let g="";
+  for(const gv of [300,350,400,450]){
+    g+=`<line x1="${L}" y1="${y(gv)}" x2="${L+pw}" y2="${y(gv)}" stroke="var(--grid)" stroke-width="1"/>`
+     + `<text x="${L-8}" y="${y(gv)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)" style="font-variant-numeric:tabular-nums">${gv}</text>`;
+  }
+  g+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="var(--baseline)" stroke-width="1"/>`;
+  QTRS.forEach((q,i)=>{ g+=`<text x="${x(i)}" y="${T+ph+20}" text-anchor="middle" font-size="11" fill="var(--ink-3)">${q}</text>`; });
+  let lines="";
+  LINE.forEach(s=>{
+    const pts=s.vals.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    lines+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const li=s.vals.length-1;
+    lines+=`<circle cx="${x(li)}" cy="${y(s.vals[li])}" r="5" fill="${s.color}" stroke="var(--chart-surface)" stroke-width="2"/>`;
+    lines+=`<text x="${x(li)+10}" y="${y(s.vals[li])+4}" font-size="12" font-weight="600" fill="var(--ink)">${s.name} ${s.vals[li]}</text>`;
+  });
+  const svg=`
+  <div class="chart-card" id="lineWrap">
+    <h3>三區營收趨勢(單位:百萬元)</h3>
+    <p class="sub">沐光咖啡 45 家門市.2024 Q1 – 2025 Q2.資料來源:POS 結帳系統</p>
+    <div class="legend">
+      ${LINE.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join("")}
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="北中南三區營收六季趨勢折線圖">
+      ${g}${lines}
+      <line id="xh" x1="0" y1="${T}" x2="0" y2="${T+ph}" stroke="var(--baseline)" stroke-width="1" style="display:none"/>
+      <rect id="hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/>
+    </svg>
+    <div class="tip" id="lineTip"></div>
+    <details class="tbl"><summary>檢視數據表</summary><table>
+      <tr><th>季度</th>${LINE.map(s=>`<th>${s.name}</th>`).join("")}</tr>
+      ${QTRS.map((q,i)=>`<tr><td>${q}</td>${LINE.map(s=>`<td>${fmt(s.vals[i])}</td>`).join("")}</tr>`).join("")}
+    </table></details>
+  </div>`;
+  const node=el(svg);
+  const wrap=node.getElementById("lineWrap"), hit=node.getElementById("hit"),
+        xh=node.getElementById("xh"), tip=node.getElementById("lineTip"),
+        svgEl=node.querySelector("svg");
+  hit.addEventListener("pointermove",ev=>{
+    const r=svgEl.getBoundingClientRect(), sx=W/r.width;
+    const px=(ev.clientX-r.left)*sx;
+    let i=Math.round((px-L)/(pw/(QTRS.length-1)));
+    i=Math.max(0,Math.min(QTRS.length-1,i));
+    xh.setAttribute("x1",x(i)); xh.setAttribute("x2",x(i)); xh.style.display="block";
+    tip.style.display="block";
+    tip.replaceChildren();
+    const tt=document.createElement("div"); tt.className="t-title"; tt.textContent="20"+QTRS[i].replace("Q"," 年第 ")+" 季";
+    tip.appendChild(tt);
+    LINE.forEach(s=>{
+      const row=document.createElement("div"); row.className="row";
+      const lk=document.createElement("span"); lk.className="lk";
+      const key=document.createElement("i"); key.style.background=s.color;
+      lk.appendChild(key); lk.appendChild(document.createTextNode(s.name));
+      const b=document.createElement("b"); b.textContent=fmt(s.vals[i]);
+      row.appendChild(lk); row.appendChild(b); tip.appendChild(row);
+    });
+    const wr=wrap.getBoundingClientRect();
+    let tx=(x(i)/sx)+(r.left-wr.left)+14;
+    if(tx+170>wr.width) tx-=200;
+    tip.style.left=tx+"px";
+    tip.style.top=((ev.clientY-wr.top)+8)+"px";
+  });
+  hit.addEventListener("pointerleave",()=>{ xh.style.display="none"; tip.style.display="none"; });
+  return node;
+}
+
+function buildScatter(){
+  const W=680,H=400, L=60,R=26,T=18,B=48;
+  const pw=W-L-R, ph=H-T-B;
+  const xmin=110,xmax=230, ymin=200,ymax=960;
+  const x=v=> L + pw*(v-xmin)/(xmax-xmin);
+  const y=v=> T + ph*(1-(v-ymin)/(ymax-ymin));
+  let g="";
+  for(const gv of [300,500,700,900]){
+    g+=`<line x1="${L}" y1="${y(gv)}" x2="${L+pw}" y2="${y(gv)}" stroke="var(--grid)" stroke-width="1"/>`
+     + `<text x="${L-8}" y="${y(gv)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)" style="font-variant-numeric:tabular-nums">${gv}</text>`;
+  }
+  for(const gx of [120,150,180,210]){
+    g+=`<text x="${x(gx)}" y="${T+ph+20}" text-anchor="middle" font-size="11" fill="var(--ink-3)" style="font-variant-numeric:tabular-nums">${gx}</text>`;
+  }
+  g+=`<line x1="${L}" y1="${T+ph}" x2="${L+pw}" y2="${T+ph}" stroke="var(--baseline)" stroke-width="1"/>`;
+  g+=`<text x="${L+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink-2)">客單價(元)</text>`;
+  g+=`<text x="14" y="${T+ph/2}" text-anchor="middle" font-size="12" fill="var(--ink-2)" transform="rotate(-90 14 ${T+ph/2})">日均來客(人)</text>`;
+  let dots="";
+  STORES.forEach((s,i)=>{
+    dots+=`<circle cx="${x(s[1])}" cy="${y(s[2])}" r="5" fill="var(--series-1)" stroke="var(--chart-surface)" stroke-width="2"/>`
+        + `<circle class="hitdot" data-i="${i}" cx="${x(s[1])}" cy="${y(s[2])}" r="16" fill="transparent" style="cursor:pointer"/>`;
+  });
+  const svg=`
+  <div class="chart-card" id="scWrap">
+    <h3>門市定位:客單價 × 日均來客</h3>
+    <p class="sub">每一點為一家門市(共 20 家).2025 Q2 平均值.移到點上可查看門市</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="二十家門市的客單價與日均來客散布圖">
+      ${g}${dots}
+    </svg>
+    <div class="tip" id="scTip"></div>
+    <details class="tbl"><summary>檢視數據表</summary><table>
+      <tr><th>門市</th><th>客單價(元)</th><th>日均來客(人)</th></tr>
+      ${STORES.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td><td>${fmt(s[2])}</td></tr>`).join("")}
+    </table></details>
+  </div>`;
+  const node=el(svg);
+  const wrap=node.getElementById("scWrap"), tip=node.getElementById("scTip"),
+        svgEl=node.querySelector("svg");
+  svgEl.addEventListener("pointermove",ev=>{
+    const t=ev.target;
+    if(!t.classList || !t.classList.contains("hitdot")){ tip.style.display="none"; return; }
+    const s=STORES[+t.dataset.i];
+    tip.replaceChildren();
+    const tt=document.createElement("div"); tt.className="t-title"; tt.textContent=s[0];
+    const r1=document.createElement("div"); r1.className="row";
+    r1.innerHTML=`<span class="lk">客單價</span>`;
+    const b1=document.createElement("b"); b1.textContent=s[1]+" 元"; r1.appendChild(b1);
+    const r2=document.createElement("div"); r2.className="row";
+    r2.innerHTML=`<span class="lk">日均來客</span>`;
+    const b2=document.createElement("b"); b2.textContent=fmt(s[2])+" 人"; r2.appendChild(b2);
+    tip.appendChild(tt); tip.appendChild(r1); tip.appendChild(r2);
+    const wr=wrap.getBoundingClientRect();
+    let tx=ev.clientX-wr.left+14;
+    if(tx+160>wr.width) tx-=190;
+    tip.style.left=tx+"px"; tip.style.top=(ev.clientY-wr.top+8)+"px";
+    tip.style.display="block";
+  });
+  svgEl.addEventListener("pointerleave",()=>{ tip.style.display="none"; });
+  return node;
+}
+
+/* =====================================================================
+   畫面:首頁
+===================================================================== */
+function renderIntro(){
+  S.screen="intro";
+  const n=el(`
+  <div class="screen">
+    <div class="hero">
+      <div class="eyebrow">EMBA · Data-Driven Management Simulation</div>
+      <h1>數據駕馭室<br>高階主管報表實戰</h1>
+      <p class="lede">你是連鎖品牌「沐光咖啡」(全台 45 家門市)新上任的營運分析經理。CEO 下週要向董事會報告第二季營運——她只給你一句話:</p>
+      <div class="memo">「不要給我一堆數字。給我一份<b>看了就知道該做什麼決定</b>的報告。」<br>
+      <span style="font-size:13px;color:var(--ink-3)">—— 執行長 辦公室便箋,週一 08:14</span></div>
+      <div class="agenda">
+        <div class="a"><div class="no">壹</div><b>指標設計</b><p>從 12 個候選指標中,替 CEO 儀表板挑出真正驅動決策的 5 個。學會分辨核心指標與虛榮指標。</p></div>
+        <div class="a"><div class="no">貳</div><b>圖表洞察</b><p>為分析任務選對圖表,再從真實圖表中找出「有 So-What」的洞察,而不是唸數字。</p></div>
+        <div class="a"><div class="no">參</div><b>改善建議</b><p>用金字塔原理下行動標題、用 2×2 矩陣排優先序,把建議寫到可以直接執行。</p></div>
+      </div>
+      <div style="margin-top:30px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="start">進入駕馭室,開始任務</button>
+        <span style="font-size:13px;color:var(--ink-3)">約 12–15 分鐘.滿分 100.結業授予顧問職級</span>
+      </div>
+    </div>
+  </div>`);
+  n.getElementById("start").addEventListener("click",renderL1);
+  show(n);
+}
+
+/* =====================================================================
+   畫面:第一關 指標設計
+===================================================================== */
+function renderL1(){
+  S.screen="l1"; S.picks=new Set();
+  const n=el(`
+  <div class="screen">
+    <div class="card">
+      <div class="q-label">第一關|指標設計 KPI DESIGN</div>
+      <h2 class="q">CEO 的儀表板只放得下 5 個指標</h2>
+      <p class="q-context">資訊部門把手上「所有能算的數字」都列給你了。請挑出 <b>5 個</b>最值得放上 CEO 儀表板的指標。挑選前先自問:這個數字變動時,主管<b>知道該做什麼</b>嗎?</p>
+      <div class="metric-grid" id="mg"></div>
+      <div class="pickbar">
+        <button class="btn" id="submit1" disabled>送出我的儀表板</button>
+        <span class="count" id="cnt">已選 0 / 5</span>
+      </div>
+      <div id="fb1"></div>
+    </div>
+  </div>`);
+  const mg=n.getElementById("mg"), cnt=n.querySelector("#cnt"), btn=n.getElementById("submit1");
+  METRICS.forEach(m=>{
+    const b=document.createElement("button");
+    b.className="metric"; b.type="button"; b.dataset.id=m.id;
+    b.innerHTML=`<span class="tick"></span><b>${m.name}</b><small>${m.desc}</small>`;
+    b.addEventListener("click",()=>{
+      if(S.picks.has(m.id)){ S.picks.delete(m.id); b.classList.remove("on"); b.querySelector(".tick").textContent=""; }
+      else if(S.picks.size<5){ S.picks.add(m.id); b.classList.add("on"); b.querySelector(".tick").textContent="✓"; }
+      cnt.textContent=`已選 ${S.picks.size} / 5`;
+      btn.disabled = S.picks.size!==5;
+    });
+    mg.appendChild(b);
+  });
+  btn.addEventListener("click",()=>{
+    let sc=0, coreHit=0, vanityHit=0;
+    METRICS.forEach(m=>{
+      const b=mg.querySelector(`[data-id="${m.id}"]`);
+      b.disabled=true;
+      const badge=document.createElement("span");
+      badge.className="badge "+m.tag;
+      badge.textContent=TAGNAME[m.tag]+(S.picks.has(m.id)?`.${m.pts>0?"+"+m.pts:"0"} 分`:"");
+      b.appendChild(badge);
+      if(S.picks.has(m.id)){
+        sc+=m.pts;
+        if(m.tag==="core") coreHit++;
+        if(m.tag==="vanity") vanityHit++;
+        const why=document.createElement("small");
+        why.style.cssText="margin-top:6px;color:var(--ink-2)";
+        why.textContent=m.why;
+        b.appendChild(why);
+      }
+    });
+    S.l1=Math.min(sc,LMAX[1]);
+    btn.remove();
+    let verdictLine;
+    if(S.l1>=28) verdictLine="近乎完美的儀表板。你挑的每個指標都能觸發一個決策——這正是「儀表板」與「數字倉庫」的差別。";
+    else if(S.l1>=20) verdictLine=`方向正確,但混入了 ${vanityHit} 個虛榮/投入指標。版面是零和的:每放一個不能行動的數字,就擠掉一個能救火的訊號。`;
+    else verdictLine="這份儀表板會讓 CEO 每天看到「一切都在成長」——因為累計數永遠成長。重讀每張卡片的講評,想一想:哪些數字跌了,主管才會坐直?";
+    const fb=el(`
+      <div class="coach">
+        <div class="head"><span class="dot"></span>顧問講評</div>
+        <div class="body">
+          ${verdictLine}
+          <div class="framework"><b>心法|好指標的三個特徵</b><br>
+          ① 可行動:數字變動時,對應的動作是明確的。② 比率與趨勢優先於累計絕對值:累計數只會漲,對決策零資訊。③ 領先優於落後:回購率先動,營收三個月後才動——領先指標給主管介入的時間。</div>
+          <div class="score-note ${S.l1>=20?"good":"bad"}">本關得分:${S.l1} / 30</div>
+          <div style="margin-top:16px"><button class="btn" id="next1">前往第二關:圖表洞察 →</button></div>
+        </div>
+      </div>`);
+    fb.getElementById("next1").addEventListener("click",()=>{ S.l2q=0; renderL2(); });
+    document.getElementById("fb1").appendChild(fb);
+    setHeader();
+    document.getElementById("fb1").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  show(n);
+}
+
+/* =====================================================================
+   畫面:第二 / 三關 共用選擇題
+===================================================================== */
+function renderQuestion(qd, ctx){
+  // qd: 題目資料;ctx:{level, idx, count, onNext}
+  S.screen = "l"+ctx.level;
+  const n=el(`
+  <div class="screen">
+    <div class="card">
+      <div class="q-label">${qd.label}(${ctx.idx+1} / ${ctx.count})</div>
+      <h2 class="q">${qd.q}</h2>
+      <div id="chart"></div>
+      <div class="opts" id="opts"></div>
+      <div id="multibar"></div>
+      <div id="fb"></div>
+    </div>
+  </div>`);
+  if(qd.chart==="line") n.getElementById("chart").appendChild(buildLineChart());
+  if(qd.chart==="scatter") n.getElementById("chart").appendChild(buildScatter());
+
+  const opts=n.getElementById("opts");
+  const keys=["A","B","C","D"];
+  const finish=(earned)=>{
+    if(ctx.level===2) S.l2+=earned; else S.l3+=earned;
+    setHeader();
+    const fb=el(`
+      <div class="coach">
+        <div class="head"><span class="dot"></span>顧問講評</div>
+        <div class="body">
+          ${qd.coach}
+          <div class="framework">${qd.fw}</div>
+          <div class="score-note ${earned>=8?"good":earned>0?"":"bad"}">本題得分:${earned} / 10</div>
+          <div style="margin-top:16px"><button class="btn" id="nx">${ctx.nextLabel} →</button></div>
+        </div>
+      </div>`);
+    fb.getElementById("nx").addEventListener("click",ctx.onNext);
+    const fbHost=document.getElementById("fb");
+    fbHost.appendChild(fb);
+    fbHost.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+
+  if(qd.multi){
+    // 多選(選 2)
+    const chosen=new Set();
+    const bar=el(`<div class="pickbar"><button class="btn" id="go" disabled>送出優先順序</button><span class="count" id="c2">已選 0 / ${qd.multi}</span></div>`);
+    const go=bar.getElementById("go"), c2=bar.getElementById("c2");
+    qd.opts.forEach((o,i)=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="opt";
+      b.innerHTML=`<span class="key">${keys[i]}</span><span class="otext">${o.t}</span>`;
+      b.addEventListener("click",()=>{
+        if(chosen.has(i)){ chosen.delete(i); b.classList.remove("on"); }
+        else if(chosen.size<qd.multi){ chosen.add(i); b.classList.add("on"); }
+        c2.textContent=`已選 ${chosen.size} / ${qd.multi}`;
+        go.disabled = chosen.size!==qd.multi;
+      });
+      opts.appendChild(b);
+    });
+    go.addEventListener("click",()=>{
+      let earned=0;
+      qd.opts.forEach((o,i)=>{
+        const b=opts.children[i];
+        b.disabled=true; b.classList.remove("on");
+        if(o.ok && chosen.has(i)){ b.classList.add("right"); earned+=5; }
+        else if(o.ok){ b.classList.add("right","dim"); }
+        else if(chosen.has(i)){ b.classList.add("wrong"); }
+        else b.classList.add("dim");
+        const v=document.createElement("span"); v.className="verdict"; v.textContent=o.v;
+        b.querySelector(".otext").appendChild(v);
+      });
+      go.disabled=true;
+      finish(earned);
+    });
+    n.getElementById("multibar").appendChild(bar);
+  }else{
+    qd.opts.forEach((o,i)=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="opt";
+      b.innerHTML=`<span class="key">${keys[i]}</span><span class="otext">${o.t}</span>`;
+      b.addEventListener("click",()=>{
+        let earned=0;
+        qd.opts.forEach((oo,j)=>{
+          const bb=opts.children[j];
+          bb.disabled=true;
+          if(oo.ok){ bb.classList.add("right"); if(j===i) earned=10; }
+          else if(j===i){ bb.classList.add("wrong"); }
+          else bb.classList.add("dim");
+          const v=document.createElement("span"); v.className="verdict"; v.textContent=oo.v;
+          bb.querySelector(".otext").appendChild(v);
+        });
+        finish(earned);
+      });
+      opts.appendChild(b);
+    });
+  }
+  show(n);
+}
+
+function renderL2(){
+  const i=S.l2q;
+  renderQuestion(L2Q[i],{
+    level:2, idx:i, count:L2Q.length,
+    nextLabel: i<L2Q.length-1 ? "下一題" : "前往第三關:改善建議",
+    onNext: ()=>{ if(S.l2q<L2Q.length-1){ S.l2q++; renderL2(); } else { S.l3q=0; renderL3(); } }
+  });
+}
+function renderL3(){
+  const i=S.l3q;
+  renderQuestion(L3Q[i],{
+    level:3, idx:i, count:L3Q.length,
+    nextLabel: i<L3Q.length-1 ? "下一題" : "完成任務,產出董事會報告",
+    onNext: ()=>{ if(S.l3q<L3Q.length-1){ S.l3q++; renderL3(); } else renderResult(); }
+  });
+}
+
+/* =====================================================================
+   畫面:結業
+===================================================================== */
+function renderResult(){
+  S.screen="result";
+  const t=total();
+  const rank = t>=85 ? ["合夥人 PARTNER","你已能站在 CEO 的位置思考:每個數字都通往一個決策。這份報告可以直接進董事會。"]
+            : t>=70 ? ["專案經理 ENGAGEMENT MANAGER","結構與洞察都已到位,差的是最後一哩:把每個洞察換算成金額、把每個建議寫到可執行。"]
+            : t>=50 ? ["資深顧問 SENIOR CONSULTANT","基本功扎實,但報告仍偏「呈現數據」而非「驅動決策」。重點複習:So-What 測試與行動標題。"]
+            : ["商業分析師 ANALYST","你目前的報告會讓主管問出十個問題——好消息是,每個問題的答案都在下方的方法卡裡。建議重玩一次。"];
+  const n=el(`
+  <div class="screen">
+    <div class="card">
+      <div class="final-hero">
+        <div class="kicker">結業評鑑 · FINAL ASSESSMENT</div>
+        <div class="big">${t}<small> / 100</small></div>
+        <div class="rank">授予職級|${rank[0]}</div>
+        <p style="max-width:34em;margin:16px auto 0;color:var(--ink-2);font-size:15px">${rank[1]}</p>
+      </div>
+      <div class="meters">
+        <div class="meter"><span>第一關.指標設計</span><div class="track"><div class="fill" style="width:${S.l1/30*100}%"></div></div><span class="val">${S.l1} / 30</span></div>
+        <div class="meter"><span>第二關.圖表洞察</span><div class="track"><div class="fill" style="width:${S.l2/40*100}%"></div></div><span class="val">${S.l2} / 40</span></div>
+        <div class="meter"><span>第三關.改善建議</span><div class="track"><div class="fill" style="width:${S.l3/30*100}%"></div></div><span class="val">${S.l3} / 30</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-label">帶走的方法|CONSULTANT'S TOOLKIT</div>
+      <div class="takeaways">
+        <div class="tk"><b>虛榮 vs 行動指標</b><p>累計數永遠創新高、對決策零資訊。挑指標的測試:這個數字跌了,主管知道該做什麼嗎?</p></div>
+        <div class="tk"><b>領先 vs 落後指標</b><p>回購率先動,營收三個月後才動。儀表板要有領先指標,主管才有介入的時間。</p></div>
+        <div class="tk"><b>任務選圖法</b><p>先想讀者的任務再選圖:趨勢比較=折線、因素拆解=瀑布、分群定位=散布。永遠不用雙軸與 3D。</p></div>
+        <div class="tk"><b>So-What 測試</b><p>每句話自問「所以呢?」直到答不下去——答不下去的那一層,才是給主管看的那一層。</p></div>
+        <div class="tk"><b>金字塔原理</b><p>結論先行:每頁標題都是一句有立場的話,把所有標題連起來讀,就是完整的故事線。</p></div>
+        <div class="tk"><b>影響力 × 投入矩陣</b><p>建議永遠要排序:先收割高影響低投入的 Quick Win,用早期戰果替長期方案換取信任。</p></div>
+        <div class="tk"><b>SMART 建議</b><p>負責人、行動、期限、目標值、財務影響、檢核點——六要素缺一,就多一分被打回票的機率。</p></div>
+        <div class="tk"><b>量化影響</b><p>「預估貢獻 1,800 萬」永遠比「顯著提升」有說服力。主管的注意力跟著金額走。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q-label">模範解答|這一頁就是 CEO 要的樣子</div>
+      <p class="q-context">把三關所學組合起來,一頁合格的董事會簡報長這樣——行動標題、少而準的指標、被驗證的洞察、可執行的建議:</p>
+      <div class="slide">
+        <div class="s-eyebrow">沐光咖啡 · 2025 Q2 營運報告 · 董事會版 P.1</div>
+        <h3>北區客流流失致成長趨緩,建議 90 天內啟動會員挽回與尖峰體驗改善</h3>
+        <div class="kpis">
+          <div class="kpi"><label>同店銷售成長率</label><div class="v">−1.8%</div><div class="d down">▼ 連三季下滑</div></div>
+          <div class="kpi"><label>毛利率</label><div class="v">62.4%</div><div class="d up">▲ +0.6 pt</div></div>
+          <div class="kpi"><label>90 天回購率</label><div class="v">22%</div><div class="d down">▼ 自 27% 下滑</div></div>
+          <div class="kpi"><label>客單價</label><div class="v">163 元</div><div class="d up">▲ +2.5%</div></div>
+        </div>
+        <ol>
+          <li><b>診斷:</b>北區營收連三季下滑且跌幅擴大(−4.4%),與競品展店區域高度重疊;中南區成長無法長期抵銷。</li>
+          <li><b>建議一(立即):</b>營運長主責,8 月底前對北區 12 家門市推出流失會員回購方案,目標回購率 22%→28%,預估貢獻季營收 1,800 萬。</li>
+          <li><b>建議二(立即):</b>調整北區尖峰排班,等待時間壓至 5 分鐘內,9 月第一週回報前測結果。</li>
+          <li><b>建議三(評估):</b>商圈型門市啟動加購與組合銷售試點——客單價每 +15 元,年營收估增 3,000 萬。</li>
+        </ol>
+        <div class="foot">資料來源:POS 結帳系統、CRM 會員資料庫(2024 Q1 – 2025 Q2).下次檢核:9 月經營會議</div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" id="again">再玩一次,挑戰合夥人</button>
+        <button class="btn ghost" id="top">回到首頁</button>
+      </div>
+    </div>
+    <p class="footer-note">數據駕馭室 · 以數據為核心的 EMBA 課程模擬教材 · 情境與數字皆為教學虛構</p>
+  </div>`);
+  n.getElementById("again").addEventListener("click",()=>{ S.l1=S.l2=S.l3=0; S.l2q=S.l3q=0; renderL1(); });
+  n.getElementById("top").addEventListener("click",()=>{ S.l1=S.l2=S.l3=0; S.l2q=S.l3q=0; renderIntro(); });
+  show(n);
+}
+
+renderIntro();
+</script>
