@@ -70,6 +70,17 @@
   高低毛利兩側,支撐正解、反駁「量大=賠錢就關店」的直覺反應。
 - **洞察正解結構固定**:對比 + 影響 + 假設 + 下一步,方便講師課後複盤。
 
+## Word 實作手冊(Lab Files)
+
+`labs/` 內附兩份 Word 檔,與模組二互動遊戲同內容,供紙本課堂或無網路環境使用:
+
+- **轉型駕馭室-學員實作手冊.docx**——四個 Lab(單元導讀+練習題+討論工作表+方法卡),無答案,學員直接填寫
+- **轉型駕馭室-講師解答手冊.docx**——每題正解與逐選項講評、討論引導問題、模範董事會一頁報告
+
+線上下載:
+- https://supingsue.github.io/business/labs/%E8%BD%89%E5%9E%8B%E9%A7%95%E9%A6%AD%E5%AE%A4-%E5%AD%B8%E5%93%A1%E5%AF%A6%E4%BD%9C%E6%89%8B%E5%86%8A.docx
+- https://supingsue.github.io/business/labs/%E8%BD%89%E5%9E%8B%E9%A7%95%E9%A6%AD%E5%AE%A4-%E8%AC%9B%E5%B8%AB%E8%A7%A3%E7%AD%94%E6%89%8B%E5%86%8A.docx
+
 ## 使用方式
 
 - **線上版(GitHub Pages)**:
