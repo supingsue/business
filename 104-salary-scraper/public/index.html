@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>104 職缺月薪擷取工具</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --paper:#f3f5f8; --card:#ffffff; --ink:#16202e; --ink-2:#4c586a; --ink-3:#8a93a2;
+    --hairline:#dfe3ea; --accent:#2a78d6; --accent-deep:#1c5cab; --accent-wash:rgba(42,120,214,.08);
+    --bar:#2a78d6; --bad:#d03b3b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1119; --card:#161c28; --ink:#f2f4f8; --ink-2:#aeb6c4; --ink-3:#7d8594;
+      --hairline:#2a3140; --accent:#3987e5; --accent-deep:#6da7ec; --accent-wash:rgba(57,135,229,.14);
+      --bar:#3987e5; --bad:#e66767;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 96px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--ink-3);font-size:14px;margin:0 0 28px}
+
+  form{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  input[type=text]{
+    flex:1;min-width:220px;padding:10px 14px;border-radius:8px;border:1px solid var(--hairline);
+    background:var(--card);color:var(--ink);font-size:15px;
+  }
+  button{
+    padding:10px 20px;border-radius:8px;border:none;background:var(--accent);color:#fff;
+    font-size:15px;font-weight:600;cursor:pointer;
+  }
+  button:hover{background:var(--accent-deep)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.secondary{background:transparent;border:1px solid var(--hairline);color:var(--ink-2)}
+  button.secondary:hover{background:var(--accent-wash)}
+
+  .status{font-size:14px;color:var(--ink-3);margin-bottom:16px;min-height:20px}
+  .status.error{color:var(--bad)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:24px}
+  .stat-card{background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:14px}
+  .stat-card .label{font-size:12px;color:var(--ink-3)}
+  .stat-card .value{font-size:20px;font-weight:700;margin-top:4px}
+
+  .chart{background:var(--card);border:1px solid var(--hairline);border-radius:10px;padding:18px;margin-bottom:24px}
+  .chart h2{font-size:14px;margin:0 0 14px;color:var(--ink-2)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+  .bar-row .bar-label{width:88px;flex-shrink:0;color:var(--ink-2)}
+  .bar-row .bar-track{flex:1;background:var(--accent-wash);border-radius:4px;height:16px;overflow:hidden}
+  .bar-row .bar-fill{height:100%;background:var(--bar);border-radius:4px}
+  .bar-row .bar-count{width:28px;text-align:right;color:var(--ink-3)}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--hairline);text-align:left}
+  th{color:var(--ink-3);font-weight:600;font-size:12px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:none}
+  td a{color:var(--accent);text-decoration:none}
+  td a:hover{text-decoration:underline}
+  .table-wrap{overflow-x:auto}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}
+  .toolbar h2{font-size:14px;margin:0;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>104 職缺月薪擷取工具</h1>
+  <p class="sub">輸入職缺關鍵字,擷取 104 人力銀行搜尋結果前五頁的月薪資料並統計分布。僅供個人研究與薪資參考之用。</p>
+
+  <form id="search-form">
+    <input type="text" id="keyword" placeholder="例如:資料分析師" required>
+    <button type="submit" id="submit-btn">擷取前五頁</button>
+    <button type="button" id="export-btn" class="secondary" disabled>匯出 CSV</button>
+  </form>
+
+  <div class="status" id="status"></div>
+
+  <div id="results" hidden>
+    <div class="stats">
+      <div class="stat-card"><div class="label">職缺總數</div><div class="value" id="stat-sample">–</div></div>
+      <div class="stat-card"><div class="label">有月薪資料</div><div class="value" id="stat-monthly">–</div></div>
+      <div class="stat-card"><div class="label">平均月薪</div><div class="value" id="stat-avg">–</div></div>
+      <div class="stat-card"><div class="label">中位數</div><div class="value" id="stat-median">–</div></div>
+      <div class="stat-card"><div class="label">最低 / 最高</div><div class="value" id="stat-range">–</div></div>
+    </div>
+
+    <div class="chart">
+      <h2>月薪區間分布</h2>
+      <div id="bucket-chart"></div>
+    </div>
+
+    <div class="toolbar"><h2>職缺明細</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>職缺</th><th>公司</th><th>薪資</th><th>地區</th><th>更新日期</th></tr>
+        </thead>
+        <tbody id="job-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('search-form');
+const statusEl = document.getElementById('status');
+const submitBtn = document.getElementById('submit-btn');
+const exportBtn = document.getElementById('export-btn');
+const resultsEl = document.getElementById('results');
+let lastJobs = [];
+
+function formatMoney(n){
+  return n ? n.toLocaleString('zh-TW') + ' 元' : '–';
+}
+
+function renderStats(stats){
+  document.getElementById('stat-sample').textContent = stats.sampleCount;
+  document.getElementById('stat-monthly').textContent = stats.monthlyCount;
+  document.getElementById('stat-avg').textContent = formatMoney(stats.avg);
+  document.getElementById('stat-median').textContent = formatMoney(stats.median);
+  document.getElementById('stat-range').textContent = stats.monthlyCount
+    ? `${stats.min.toLocaleString('zh-TW')} / ${stats.max.toLocaleString('zh-TW')}`
+    : '–';
+}
+
+function renderChart(buckets){
+  const max = Math.max(1, ...buckets.map(b => b.count));
+  const chart = document.getElementById('bucket-chart');
+  chart.innerHTML = buckets.map(b => `
+    <div class="bar-row">
+      <div class="bar-label">${b.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(b.count / max) * 100}%"></div></div>
+      <div class="bar-count">${b.count}</div>
+    </div>
+  `).join('');
+}
+
+function renderTable(jobs){
+  const rows = document.getElementById('job-rows');
+  rows.innerHTML = jobs.map(job => `
+    <tr>
+      <td>${job.link ? `<a href="${job.link}" target="_blank" rel="noopener">${escapeHtml(job.jobName)}</a>` : escapeHtml(job.jobName)}</td>
+      <td>${escapeHtml(job.custName)}</td>
+      <td>${escapeHtml(job.salaryDesc || '面議')}</td>
+      <td>${escapeHtml(job.area)}</td>
+      <td>${escapeHtml(job.appearDate)}</td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(str){
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+
+function jobsToCsv(jobs){
+  const header = ['職缺', '公司', '薪資說明', '薪資下限', '薪資上限', '地區', '更新日期', '連結'];
+  const lines = [header.join(',')];
+  jobs.forEach(job => {
+    const row = [job.jobName, job.custName, job.salaryDesc, job.salaryLow, job.salaryHigh, job.area, job.appearDate, job.link]
+      .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+    lines.push(row.join(','));
+  });
+  return '﻿' + lines.join('\n');
+}
+
+exportBtn.addEventListener('click', () => {
+  if (!lastJobs.length) return;
+  const blob = new Blob([jobsToCsv(lastJobs)], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `104-salary-${document.getElementById('keyword').value.trim()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const keyword = document.getElementById('keyword').value.trim();
+  if (!keyword) return;
+
+  submitBtn.disabled = true;
+  exportBtn.disabled = true;
+  statusEl.className = 'status';
+  statusEl.textContent = `正在擷取「${keyword}」前五頁職缺,請稍候(每頁間隔約 0.8 秒,約需數秒到十幾秒)...`;
+  resultsEl.hidden = true;
+
+  try {
+    const res = await fetch(`/api/scrape?keyword=${encodeURIComponent(keyword)}&pages=5`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '擷取失敗');
+
+    lastJobs = data.jobs;
+    renderStats(data.stats);
+    renderChart(data.stats.buckets);
+    renderTable(data.jobs);
+    resultsEl.hidden = false;
+    exportBtn.disabled = data.jobs.length === 0;
+    statusEl.textContent = `完成:共擷取 ${data.jobs.length} 筆職缺(${data.pages} 頁)。`;
+  } catch (err) {
+    statusEl.className = 'status error';
+    statusEl.textContent = `擷取失敗:${err.message}。請確認伺服器所在網路可連線至 104 網站,且未被防火牆封鎖。`;
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

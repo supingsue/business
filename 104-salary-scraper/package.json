@@ -1,0 +1,13 @@
+{
+  "name": "104-salary-scraper",
+  "version": "1.0.0",
+  "description": "依關鍵字擷取 104 人力銀行前五頁職缺月薪資料的小型網站程式",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

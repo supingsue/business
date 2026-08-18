@@ -47,3 +47,7 @@
 - 純 HTML/CSS/JavaScript,無任何框架與外部 CDN。
 - 支援亮/暗色主題(跟隨系統,亦支援 `data-theme` 覆寫)、鍵盤操作、`prefers-reduced-motion`。
 - 內容為繁體中文,字體使用系統內建之 Noto Sans TC / PingFang TC / 微軟正黑體。
+
+## 其他工具
+
+- [`104-salary-scraper/`](./104-salary-scraper/):依關鍵字擷取 104 人力銀行前五頁職缺月薪資料的小型網站程式,詳見該目錄下的 README。
